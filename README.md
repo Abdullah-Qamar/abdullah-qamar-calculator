@@ -53,15 +53,36 @@ npm run preview
 
 ## Run the tests
 
-> **TODO (when the test setup lands):** exact commands for unit tests (Vitest) and end-to-end
-> tests (Playwright), including the one-time `npx playwright install` step for browsers, and
-> where each test names the acceptance criterion it covers.
+End-to-end tests need a browser. Install Playwright's Chromium once:
+
+```bash
+npx playwright install chromium
+```
+
+If that download is blocked, the tests fall back to a locally installed Google Chrome.
+
+Then run:
+
+| Command                   | What it runs                                                       |
+| ------------------------- | ------------------------------------------------------------------ |
+| `npm test`                | Unit tests, then end-to-end tests                                  |
+| `npm run test:unit`       | Vitest unit tests (jsdom), files matching `src/**/*.test.{ts,tsx}` |
+| `npm run test:unit:watch` | Vitest in watch mode                                               |
+| `npm run test:e2e`        | Playwright end-to-end tests in `e2e/` (Chromium)                   |
+
+`npm run test:e2e` starts its own dev server on port 5199, so you don't need to run
+`npm run dev` first. To use a different port, set `E2E_PORT` (for example
+`E2E_PORT=5300 npm run test:e2e`). The HTML report is written to `playwright-report/`.
+
+> **TODO (when story tests land):** say how each test names the acceptance criterion it covers
+> (for example `AC-1.2`), so a reviewer can trace a story to its tests.
 
 ## Project layout
 
 ```text
 README.md                 This file
-src/                      Application source (React + TypeScript)
+src/                      Application source (React + TypeScript) and unit tests (*.test.tsx)
+e2e/                      Playwright end-to-end tests
 docs/app-roles.md         Who the app is for and what each role needs
 docs/jobs-to-be-done.md   The jobs the app does, and the ones it doesn't
 docs/user-stories.md      User stories, acceptance criteria, calculation and input rules
