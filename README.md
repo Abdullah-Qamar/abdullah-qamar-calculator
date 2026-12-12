@@ -1,32 +1,119 @@
-# React + TypeScript + Vite
+# Loan Payment & Prepayment Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A web app that estimates the monthly payment on a fixed-rate loan in US dollars, shows a
+month-by-month amortization schedule, and shows what one lump-sum prepayment would save in
+interest and months.
 
-Currently, two official plugins are available:
+It is built for two roles (see [docs/app-roles.md](docs/app-roles.md)):
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Borrower**: checks whether a payment fits their budget, sees the total cost of the loan, and
+  decides whether a prepayment is worth it.
+- **Loan Officer**: quotes exact figures to the cent and walks a customer through the schedule
+  line by line.
 
-## React Compiler
+The app runs entirely in the browser. It has no login, no backend, and stores no data.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+> **TODO (after the design is approved):** add a short description of the screen (inputs,
+> summary, schedule) and, optionally, a screenshot.
 
-## Expanding the Oxlint configuration
+## Prerequisites
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- **Node.js 20.19 or later** (on Node 22, use 22.13 or later). Vite 8 and ESLint 10 require
+  these versions. Developed and checked on Node 24.15.
+- npm (ships with Node.js).
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+No paid accounts, API keys or cloud services are needed.
+
+## Install and run
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open the URL Vite prints (by default <http://localhost:5173>).
+
+To build and serve a production bundle instead:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Code quality checks
+
+| Command                | What it does                                                     |
+| ---------------------- | ---------------------------------------------------------------- |
+| `npm run check`        | Format check + lint + typecheck. Read-only, safe to run anytime. |
+| `npm run lint`         | ESLint (flat config), fails on any warning (`--max-warnings=0`). |
+| `npm run lint:fix`     | ESLint with automatic fixes.                                     |
+| `npm run format`       | Prettier, rewrites files in place.                               |
+| `npm run format:check` | Prettier, reports unformatted files without changing them.       |
+| `npm run typecheck`    | TypeScript project build check (`tsc -b`).                       |
+
+## Run the tests
+
+> **TODO (when the test setup lands):** exact commands for unit tests (Vitest) and end-to-end
+> tests (Playwright), including the one-time `npx playwright install` step for browsers, and
+> where each test names the acceptance criterion it covers.
+
+## Project layout
+
+```text
+README.md                 This file
+src/                      Application source (React + TypeScript)
+docs/app-roles.md         Who the app is for and what each role needs
+docs/jobs-to-be-done.md   The jobs the app does, and the ones it doesn't
+docs/user-stories.md      User stories, acceptance criteria, calculation and input rules
+transcripts/              Raw transcripts of the AI coding sessions
+```
+
+> **TODO (after the design is approved):** list the main folders inside `src/` (for example the
+> pure calculation module in `src/lib/` and the UI components).
+
+## Stack
+
+- Vite 8 + React 19 + TypeScript 6.0 (pinned to 6.0.x because typescript-eslint does not
+  support TypeScript 7 yet)
+- ESLint 10 (flat config) + Prettier 3
+- Tests: Vitest (unit) and Playwright (end-to-end)
+
+## Status of user stories
+
+The status of each story is kept in [docs/user-stories.md](docs/user-stories.md). A story is
+marked **Implemented** only when every acceptance criterion passes in the running app and has
+an automated test.
+
+> **TODO (at delivery):** a one-line summary of which stories are Implemented and which are Not
+> implemented, copied from `docs/user-stories.md`.
+
+## How this was built
+
+- **AI tool:** Claude Code (desktop app), model **Claude Opus 5.5**.
+- The work was split across three Claude Code sessions: Design (UI and product docs), Testing
+  (test setup and the gate that merges into `main`), and Quality (code cleanliness, comments,
+  README and docs consistency). The workflow is described in [CLAUDE.md](CLAUDE.md).
+- The raw transcript of every session is in [transcripts/](transcripts/).
+
+### Code changed by hand
+
+> **TODO (at delivery):** list every file the user edited by hand, or state "None".
+
+## Assumptions
+
+- **Currency:** US dollars only, displayed as `$1,896.20` (comma separators, 2 decimals).
+- **Loan type:** fixed-rate, fully amortizing, monthly payments. Interest is charged monthly at
+  APR ÷ 12, as for standard US mortgages. Daily-interest loans are not supported.
+- **Money in cents:** all amounts are calculated in whole cents, rounded half-up each month. The
+  final payment absorbs leftover cents so the balance ends at exactly $0.00.
+- **0% APR:** the monthly payment is the loan amount divided by the number of months.
+- **Prepayment:** one lump sum, applied after that month's regular payment. It shortens the
+  term; the monthly payment stays the same (no recast).
+- **Not included:** taxes, insurance, PMI, fees, points and prepayment penalties. Results are
+  estimates, not a binding quote.
+- **Input ranges:** loan amount $1,000 to $100,000,000; APR 0% to 36% (up to 3 decimals); term
+  1 to 30 years or 1 to 360 months. Full rules are in
+  [docs/user-stories.md](docs/user-stories.md).
+
+> **TODO (after the design is approved):** confirm these match the built app and add any
+> assumption made during design.
