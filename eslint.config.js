@@ -26,6 +26,11 @@ export default defineConfig([
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
   },
+  {
+    // Node-side files: tool configs and Playwright E2E specs.
+    files: ['*.config.{ts,js}', 'e2e/**/*.ts'],
+    languageOptions: { globals: globals.node },
+  },
   // Must be last: turns off stylistic rules that would fight Prettier.
   prettier,
 ]);
