@@ -1,4 +1,8 @@
+import { CircleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { cn } from '@/lib/utils';
 
 interface Props {
   id: string;
@@ -8,14 +12,15 @@ interface Props {
   onBlur: () => void;
   /** Shown only once the field has been left at least once (see US-5). */
   error?: string;
-  hint?: string;
+  hint?: ReactNode;
   placeholder?: string;
   prefix?: string;
   suffix?: string;
   inputMode?: 'decimal' | 'numeric';
   disabled?: boolean;
-  /** Extra control rendered inside the input row, for example the term unit dropdown. */
+  /** Extra control beside the input, for example the term unit dropdown. */
   addon?: ReactNode;
+  className?: string;
 }
 
 export function TextField({
@@ -32,20 +37,32 @@ export function TextField({
   inputMode = 'decimal',
   disabled,
   addon,
+  className,
 }: Props) {
-  const hintId = hint ? `${id}-hint` : undefined;
+  const hintId = hint && !error ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [errorId, hintId].filter(Boolean).join(' ') || undefined;
 
   return (
-    <div className={`field${error ? ' field--invalid' : ''}`}>
-      <label htmlFor={id}>{label}</label>
-      <div className="field__row">
-        <div className="field__control">
-          {prefix && <span className="field__affix">{prefix}</span>}
-          <input
+    <div className={cn('grid content-start gap-2', className)} data-disabled={disabled}>
+      <Label htmlFor={id}>{label}</Label>
+      <div className="flex gap-2">
+        <div
+          className={cn(
+            'flex flex-1 items-center rounded-lg border border-input bg-card shadow-xs transition-[color,box-shadow,border-color]',
+            'focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/40',
+            error &&
+              'border-destructive focus-within:border-destructive focus-within:ring-destructive/25',
+            disabled && 'opacity-50',
+          )}
+        >
+          {prefix && (
+            <span className="pl-3 text-muted-foreground" aria-hidden="true">
+              {prefix}
+            </span>
+          )}
+          <Input
             id={id}
-            type="text"
             inputMode={inputMode}
             autoComplete="off"
             value={value}
@@ -55,18 +72,27 @@ export function TextField({
             aria-describedby={describedBy}
             onChange={(e) => onChange(e.target.value)}
             onBlur={onBlur}
+            className={cn(prefix && 'pl-1.5', suffix && 'pr-1.5')}
           />
-          {suffix && <span className="field__affix">{suffix}</span>}
+          {suffix && (
+            <span className="pr-3 text-muted-foreground" aria-hidden="true">
+              {suffix}
+            </span>
+          )}
         </div>
         {addon}
       </div>
       {error && (
-        <p id={errorId} className="field__error">
-          {error}
+        <p
+          id={errorId}
+          className="flex items-start gap-1.5 text-sm text-destructive motion-safe:animate-in motion-safe:fade-in"
+        >
+          <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
         </p>
       )}
-      {hint && (
-        <p id={hintId} className="field__hint">
+      {hint && !error && (
+        <p id={hintId} className="text-sm text-muted-foreground">
           {hint}
         </p>
       )}
