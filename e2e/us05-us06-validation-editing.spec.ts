@@ -200,6 +200,22 @@ test.describe('US-5 Get clear messages for invalid input', () => {
       await leaveWith(field.prepayMonth(page), '12');
       await check(`prepay amount "${v}"`);
     }
+    // The prepayment-month hint only names a due date for payments that can exist (1 to n − 1),
+    // even before the field is left.
+    const hint = page.locator('#prepay-month-hint');
+    await leaveWith(field.prepayAmount(page), '');
+    await page.reload();
+    await enter(page, E1);
+    for (const [typed, shown] of [
+      ['12', 'Payment 12 is due Dec 2027.'],
+      ['359', 'Payment 359 is due Nov 2056.'],
+      ['360', 'Payment 1 is your first payment month.'],
+      ['99999999999999999999999', 'Payment 1 is your first payment month.'],
+      ['1e400', 'Payment 1 is your first payment month.'],
+    ]) {
+      await field.prepayMonth(page).fill(typed);
+      await expect(hint, typed).toHaveText(shown);
+    }
     // Extremes of the valid ranges.
     for (const input of [
       { amount: '100000000', apr: '36', term: '360', unit: 'months' as const },
