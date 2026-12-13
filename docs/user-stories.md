@@ -409,7 +409,13 @@ updates as the user types and disappears as soon as the value is valid.
   with `scope="col"`. The prepayment row is marked with text, not only a highlight.
 - **AC-7.5** Given a 375 px wide screen with E1 showing, then the page does not scroll
   sideways. The schedule scrolls sideways inside its own container if it needs to.
-- **AC-7.6** Given the page, then the text and essential graphics meet WCAG 2.2 AA contrast.
+- **AC-7.6** Given the page, then all text meets WCAG 2.2 AA text contrast (SC 1.4.3: 4.5:1,
+  or 3:1 for large text).
+
+  > **Known gap (accepted by the product owner):** the outlines of text fields and dropdowns
+  > are deliberately faint (about 1.3:1 against the page in both themes), so they do not meet
+  > SC 1.4.11 non-text contrast (3:1). Every field still has a visible text label above it and
+  > a 3 px focus ring when focused.
 
 ## US-14. Choose my role
 
@@ -449,8 +455,8 @@ updates as the user types and disappears as soon as the value is valid.
   page is open.
 - **AC-15.2** Given a theme is chosen, when the page is reloaded, then the same theme is used
   from the first paint, with no flash of the other theme.
-- **AC-15.3** Given either theme, then text and essential graphics meet WCAG 2.2 AA contrast
-  (AC-7.6).
+- **AC-15.3** Given either theme, then all text meets WCAG 2.2 AA text contrast (AC-7.6,
+  including its known gap for field outlines).
 
 ---
 

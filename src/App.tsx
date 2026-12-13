@@ -134,9 +134,14 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [summaryText]);
 
+  // The due-date hint is shown only for payment numbers that can exist: 1 to (n − 1), or up to
+  // 359 while the loan itself is not valid yet. Anything else gets the plain explanation.
   const prepayMonthNumber = Number(values.prepayMonth.trim());
+  const lastPrepayMonth = result ? result.baseline.rows.length - 1 : 359;
   const prepayHint =
-    result?.withPrepayment || (Number.isInteger(prepayMonthNumber) && prepayMonthNumber >= 1)
+    Number.isInteger(prepayMonthNumber) &&
+    prepayMonthNumber >= 1 &&
+    prepayMonthNumber <= lastPrepayMonth
       ? `Payment ${prepayMonthNumber} is due ${paymentDate(values.startMonth, values.startYear, prepayMonthNumber)}.`
       : 'Payment 1 is your first payment month.';
 
