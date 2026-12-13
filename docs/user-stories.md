@@ -85,7 +85,7 @@ The criteria use these inputs. All of them use a first payment month of Jan 2027
 
 ## US-1. Calculate the monthly payment
 
-**Status:** Planned
+**Status:** Implemented
 **Roles:** Borrower, Loan Officer
 **Jobs:** J1, J4
 
@@ -119,7 +119,7 @@ The criteria use these inputs. All of them use a first payment month of Jan 2027
 
 ## US-2. See a loan summary
 
-**Status:** Planned
+**Status:** Implemented
 **Roles:** Borrower, Loan Officer
 **Jobs:** J2, J4
 
@@ -181,7 +181,7 @@ AC-2.1 to AC-2.8 read their figures. All summary figures update as the user type
 
 ## US-3. See the month-by-month schedule
 
-**Status:** Planned
+**Status:** Implemented
 **Roles:** Loan Officer, Borrower
 **Jobs:** J5
 
@@ -226,7 +226,7 @@ show its monthly rows.
 
 ## US-4. See what one lump-sum prepayment saves
 
-**Status:** Planned
+**Status:** Implemented
 **Roles:** Borrower, Loan Officer
 **Jobs:** J3, J6
 
@@ -269,7 +269,7 @@ show its monthly rows.
 
 ## US-5. Get clear messages for invalid input
 
-**Status:** Planned
+**Status:** Implemented
 **Roles:** Borrower, Loan Officer
 **Jobs:** J7
 
@@ -347,7 +347,7 @@ updates as the user types and disappears as soon as the value is valid.
 
 ## US-6. Edit any input and see everything update
 
-**Status:** Planned
+**Status:** Implemented
 **Roles:** Borrower, Loan Officer
 **Jobs:** J1, J2, J6
 
@@ -388,7 +388,7 @@ updates as the user types and disappears as soon as the value is valid.
 
 ## US-7. Use the calculator by keyboard, screen reader or phone
 
-**Status:** Planned
+**Status:** Implemented
 **Roles:** Borrower, Loan Officer
 **Jobs:** J8
 
@@ -419,7 +419,7 @@ updates as the user types and disappears as soon as the value is valid.
 
 ## US-14. Choose my role
 
-**Status:** Planned
+**Status:** Implemented
 **Roles:** Borrower, Loan Officer
 **Jobs:** J4, J5
 
@@ -440,7 +440,7 @@ updates as the user types and disappears as soon as the value is valid.
 
 ## US-15. Use a light or dark theme
 
-**Status:** Planned
+**Status:** Implemented
 **Roles:** Borrower, Loan Officer
 **Jobs:** J8
 
