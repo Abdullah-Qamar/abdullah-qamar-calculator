@@ -61,6 +61,10 @@
   --illu-groove: #b4b4ba;
   --illu-glyph: #ffffff;
   --illu-glow: rgb(255 255 255 / 0.95);
+  --illu-wall: #d2d2d6; /* the tile's side wall, seen below the top face */
+  --illu-accent: rgb(38 110 243 / 0.45); /* the minus key glows in the brand blue */
+  --illu-carve: #a9a9b0; /* inner shadow that carves the symbols in */
+  --hero-glow: rgb(38 110 243 / 0.07);
 
   /* Inverted surface for the floating summary bar and tooltips: near-black on light pages. */
   --summary: #0a0a0a;
@@ -119,6 +123,10 @@
   --illu-groove: #0c0d0e;
   --illu-glyph: #eef1f5;
   --illu-glow: rgb(190 210 255 / 0.55);
+  --illu-wall: #0e0f10;
+  --illu-accent: rgb(96 146 255 / 0.85);
+  --illu-carve: #000000;
+  --hero-glow: rgb(96 146 255 / 0.1);
 
   /* Lighter grey than the page so the floating bar stands forward in dark mode. */
   --summary: #2a2c2e;
