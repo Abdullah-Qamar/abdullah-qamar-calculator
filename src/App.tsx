@@ -156,15 +156,8 @@ export default function App() {
         <main className="grid gap-12 px-4 pt-10 sm:pt-14">
           <div className="mx-auto grid w-full max-w-[768px] gap-12">
             {/* Header panel: text and illustration share one frame, both vertically centred, so
-                neither floats. A faint brand glow sits behind the tile. */}
+                neither floats. */}
             <div className="relative grid items-center overflow-hidden rounded-xl border border-border bg-surface-subtle sm:grid-cols-[minmax(0,1fr)_auto]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 hidden w-80 sm:block"
-                style={{
-                  background: 'radial-gradient(closest-side, var(--hero-glow), transparent)',
-                }}
-              />
               <div className="relative min-w-0 px-5 py-6 sm:py-8 sm:pr-2 sm:pl-8">
                 <h1 className="text-title font-semibold tracking-tight text-balance">
                   Loan Payment &amp; Prepayment Calculator

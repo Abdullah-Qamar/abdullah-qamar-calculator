@@ -49,22 +49,30 @@
   --avatar-orange: #f4a400;
   --avatar-pink: #e0387c;
 
-  /* Header illustration material: soft white "pillow" tile, embossed glowing glyphs. */
-  --illu-tile-top: #ffffff;
-  --illu-tile-bottom: #e7e7e9;
-  --illu-rim: #d9d9dc;
-  --illu-rim-light: #ffffff;
-  --illu-shadow: rgb(0 0 0 / 0.2);
-  --illu-key-top: #fdfdfd;
-  --illu-key-bottom: #ececee;
-  --illu-seam: #dcdcdf;
-  --illu-groove: #b4b4ba;
-  --illu-glyph: #ffffff;
-  --illu-glow: rgb(255 255 255 / 0.95);
-  --illu-wall: #d2d2d6; /* the tile's side wall, seen below the top face */
-  --illu-accent: rgb(38 110 243 / 0.45); /* the minus key glows in the brand blue */
-  --illu-carve: #a9a9b0; /* inner shadow that carves the symbols in */
-  --hero-glow: rgb(38 110 243 / 0.07);
+  /* Header illustration: soft white keypad. Low-contrast on purpose, so it stays quiet. */
+  --illu-plate-1: #fefefe;
+  --illu-plate-2: #f6f6f6;
+  --illu-plate-3: #eae9e8;
+  --illu-plate-4: #dddcda;
+  --illu-plate-5: #d0cfcb;
+  --illu-plate-edge: rgb(0 0 0 / 0.04);
+  --illu-key-1: #fdfdfd;
+  --illu-key-2: #f4f4f3;
+  --illu-key-3: #e7e6e5;
+  --illu-key-4: #dfdedc;
+  --illu-key-5: #e3e2e0;
+  --illu-key-rim: rgb(255 255 255 / 0.12);
+  --illu-edge-top: rgb(0 0 0 / 0.05);
+  --illu-edge-bottom: rgb(0 0 0 / 0.12);
+  --illu-shade: #2a251e;
+  --illu-shadow: rgb(30 28 25 / 0.3);
+  --illu-halo: rgb(255 255 255 / 0.45);
+  --illu-lip: rgb(255 255 255 / 0.35);
+  --illu-groove-wall: #e3e2e0;
+  --illu-groove-rim: #d4d2d0;
+  --illu-groove-floor: #edeceb;
+  --illu-glow: #ffffff;
+  --illu-core: #ffffff;
 
   /* Inverted surface for the floating summary bar and tooltips: near-black on light pages. */
   --summary: #0a0a0a;
@@ -111,22 +119,30 @@
   --destructive: #e5737a; /* sampled icon #ba7278, brightened for text contrast */
   --destructive-soft: #241516;
 
-  /* Illustration in dark: graphite tile, glyphs lit from within. */
-  --illu-tile-top: #303235;
-  --illu-tile-bottom: #1b1d1f;
-  --illu-rim: #3a3c3f;
-  --illu-rim-light: rgb(255 255 255 / 0.1);
-  --illu-shadow: rgb(0 0 0 / 0.7);
-  --illu-key-top: #2d2f32;
-  --illu-key-bottom: #212325;
-  --illu-seam: #121314;
-  --illu-groove: #0c0d0e;
-  --illu-glyph: #eef1f5;
-  --illu-glow: rgb(190 210 255 / 0.55);
-  --illu-wall: #0e0f10;
-  --illu-accent: rgb(96 146 255 / 0.85);
-  --illu-carve: #000000;
-  --hero-glow: rgb(96 146 255 / 0.1);
+  /* Illustration: graphite keypad, glyphs dimly lit from within. */
+  --illu-plate-1: #37393c;
+  --illu-plate-2: #2e3033;
+  --illu-plate-3: #25272a;
+  --illu-plate-4: #1d1f21;
+  --illu-plate-5: #17181a;
+  --illu-plate-edge: rgb(255 255 255 / 0.05);
+  --illu-key-1: #313336;
+  --illu-key-2: #2a2c2f;
+  --illu-key-3: #232528;
+  --illu-key-4: #1e2022;
+  --illu-key-5: #222426;
+  --illu-key-rim: rgb(255 255 255 / 0.035);
+  --illu-edge-top: rgb(255 255 255 / 0.07);
+  --illu-edge-bottom: rgb(0 0 0 / 0.45);
+  --illu-shade: #000000;
+  --illu-shadow: rgb(0 0 0 / 0.55);
+  --illu-halo: rgb(255 255 255 / 0.025);
+  --illu-lip: rgb(255 255 255 / 0.07);
+  --illu-groove-wall: #161719;
+  --illu-groove-rim: #0e0f10;
+  --illu-groove-floor: #1c1e20;
+  --illu-glow: rgb(205 218 242 / 0.16);
+  --illu-core: rgb(228 234 246 / 0.5);
 
   /* Lighter grey than the page so the floating bar stands forward in dark mode. */
   --summary: #2a2c2e;
