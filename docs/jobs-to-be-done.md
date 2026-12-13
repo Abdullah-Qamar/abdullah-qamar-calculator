@@ -76,8 +76,10 @@ ends at $0.00.
 > $10,000 down in year two?"), I want to change one input and see everything update, so the
 > conversation doesn't stall.
 
-**Done when:** editing any input updates the summary (with and without the prepayment) and the schedule. If
-the edit makes an input invalid, the old results disappear instead of staying on screen.
+**Done when:** editing any input updates the summary (with and without the prepayment) without
+pressing a button. A schedule already on screen is marked out of date until **Update schedule**
+is pressed, so it never changes while I type. If the edit makes an input invalid, the old
+summary disappears instead of staying on screen.
 
 **Stories:** US-6, US-5
 

@@ -41,13 +41,25 @@ export function monthlyInterest(balanceCents: number, aprMilli: number): number 
   return divRoundHalfUp(balanceCents * aprMilli, RATE_DENOMINATOR);
 }
 
-/** The payment from the standard formula, before the R4 step-down (R3). */
+/**
+ * The payment from the standard formula P·r / (1 − (1 + r)^−n), before the R4 step-down (R3).
+ * At 0% APR the formula divides by zero, so the payment is simply principal ÷ months.
+ * This is the only floating-point step; its result is rounded to whole cents and every later
+ * step (interest, balances) is exact integer arithmetic.
+ */
 function formulaPayment({ principalCents, aprMilli, months }: Loan): number {
   if (aprMilli === 0) return divRoundHalfUp(principalCents, months);
   const r = aprMilli / RATE_DENOMINATOR;
   return Math.round((principalCents * r) / (1 - Math.pow(1 + r, -months)));
 }
 
+/**
+ * Runs the loan month by month with a fixed regular payment. A month is the final payment when
+ * it is the last month of the term, or when the remaining balance plus interest is no more
+ * than the regular payment (the loan is paid off early, for example after a prepayment). The
+ * final payment is balance + interest, so the leftover cents from rounding land there and the
+ * balance ends at exactly 0 (R5).
+ */
 function simulate(loan: Loan, paymentCents: number, prepayment?: Prepayment): Row[] {
   const rows: Row[] = [];
   let balance = loan.principalCents;
@@ -97,7 +109,12 @@ function summarize(paymentCents: number, rows: Row[]): Schedule {
   };
 }
 
-/** The monthly payment after the R4 one-cent step-down, so the schedule lasts the full term. */
+/**
+ * The monthly payment after the R4 step-down, so the schedule lasts the full term. Rounding the
+ * formula payment up can pay a small loan off a month early (E4: $8.78 ends in month 359), so
+ * the payment drops a cent at a time until the schedule has exactly `months` payments. In
+ * practice this runs once or not at all.
+ */
 export function monthlyPayment(loan: Loan): number {
   let payment = formulaPayment(loan);
   while (payment > 1 && simulate(loan, payment).length < loan.months) payment -= 1;
