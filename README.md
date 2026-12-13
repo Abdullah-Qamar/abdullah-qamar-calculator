@@ -11,10 +11,25 @@ It is built for two roles (see [docs/app-roles.md](docs/app-roles.md)):
 - **Loan Officer**: quotes exact figures to the cent and walks a customer through the schedule
   line by line.
 
-The app runs entirely in the browser. It has no login, no backend, and stores no data.
+The app runs entirely in the browser. It has no login and no backend. The only things it saves
+are the chosen role and theme, in the browser's local storage. Loan figures are never stored.
 
-> **TODO (after the design is approved):** add a short description of the screen (inputs,
-> summary, schedule) and, optionally, a screenshot.
+### What's on the screen
+
+- **Top bar:** a role switch ("I am a: Borrower / Loan officer") and a theme menu (Light, Dark
+  or System). The role changes the wording and which figures come first. It never changes a
+  calculated figure.
+- **Your loan:** loan amount, interest rate (APR), term (with a Years/Months toggle) and first
+  payment month. Fields start empty, with example values as placeholders.
+- **One-time prepayment (optional):** an amount and the payment number it is paid with.
+- **Summary bar:** fixed to the bottom of the screen. It updates as you type, with no Calculate
+  button. **Details** opens the full summary, with and without the prepayment side by side,
+  plus the interest saved and months saved.
+- **Payment schedule:** built when you press **Show schedule**, grouped by loan year, with a
+  totals row. If you change the inputs afterwards, it is marked out of date until you press
+  **Update schedule**. It never changes while you type.
+
+Invalid input shows a message under the field when you leave it.
 
 ## Prerequisites
 
@@ -70,34 +85,59 @@ Then run:
 | `npm run test:unit:watch` | Vitest in watch mode                                               |
 | `npm run test:e2e`        | Playwright end-to-end tests in `e2e/` (Chromium)                   |
 
-`npm run test:e2e` starts its own dev server on port 5199, so you don't need to run
-`npm run dev` first. To use a different port, set `E2E_PORT` (for example
+`npm run test:e2e` starts its own dev server on port 5199. **Stop `npm run dev` first if it is
+running in the same folder:** Vite 8 allows only one dev server per project folder, so the test
+server would fail to start. To use a different port, set `E2E_PORT` (for example
 `E2E_PORT=5300 npm run test:e2e`). The HTML report is written to `playwright-report/`.
 
-> **TODO (when story tests land):** say how each test names the acceptance criterion it covers
-> (for example `AC-1.2`), so a reviewer can trace a story to its tests.
+**Tracing a story to its tests.** Every unit and E2E test name contains the ID of the
+acceptance criterion it covers, for example `AC-4.3`. Search the test files for an ID to find
+its tests. The E2E specs are grouped by story:
+
+| Spec file                                      | Stories                                     |
+| ---------------------------------------------- | ------------------------------------------- |
+| `e2e/us01-us02-payment-summary.spec.ts`        | US-1 monthly payment, US-2 summary          |
+| `e2e/us03-us04-schedule-prepayment.spec.ts`    | US-3 schedule, US-4 prepayment              |
+| `e2e/us05-us06-validation-editing.spec.ts`     | US-5 error messages, US-6 live editing      |
+| `e2e/us07-us14-us15-access-role-theme.spec.ts` | US-7 accessibility, US-14 role, US-15 theme |
+| `e2e/smoke.spec.ts`                            | The app loads without console errors        |
+
+Unit tests sit next to the code they test, mostly in `src/lib/` (calculation rules, parsing
+and messages, year grouping, stored preferences), plus a render smoke test in
+`src/App.test.tsx`. A shared fixture in `e2e/support.ts` fails any
+E2E test whose page logs a browser console error or shows "NaN", "Infinity" or "undefined"
+(AC-5.7). Text contrast is checked with axe (`@axe-core/playwright`) in both themes.
 
 ## Project layout
 
 ```text
 README.md                 This file
-src/                      Application source (React + TypeScript) and unit tests (*.test.tsx)
-e2e/                      Playwright end-to-end tests
+src/
+  App.tsx                 The page: form state, validation display, role and layout
+  lib/                    Pure, UI-free logic, unit-tested
+    amortization.ts       Monthly payment, schedule, prepayment (rules R1–R9), in whole cents
+    calculator.ts         Parses form text, returns field errors (M1–M20) or a result
+    money.ts              Exact half-up cent rounding and US-dollar formatting
+    yearGroups.ts         Groups schedule rows into loan years with subtotals
+    role.ts, theme.ts     Stored role and theme preferences
+  components/             UI: summary bar, schedule, text field, role switch, theme menu
+    ui/                   Small shadcn/ui-style primitives (button, input, tooltip, …)
+  hooks/useTheme.ts       Applies the light/dark theme and follows the OS setting
+e2e/                      Playwright end-to-end tests, one spec per group of stories
 docs/app-roles.md         Who the app is for and what each role needs
 docs/jobs-to-be-done.md   The jobs the app does, and the ones it doesn't
 docs/user-stories.md      User stories, acceptance criteria, calculation and input rules
 transcripts/              Raw transcripts of the AI coding sessions
 ```
 
-> **TODO (after the design is approved):** list the main folders inside `src/` (for example the
-> pure calculation module in `src/lib/` and the UI components).
-
 ## Stack
 
 - Vite 8 + React 19 + TypeScript 6.0 (pinned to 6.0.x because typescript-eslint does not
   support TypeScript 7 yet)
+- Tailwind CSS 4, Radix UI primitives in the shadcn/ui style, lucide-react icons, Inter font
+  (bundled with `@fontsource-variable/inter`, so nothing loads from the internet)
 - ESLint 10 (flat config) + Prettier 3
-- Tests: Vitest (unit) and Playwright (end-to-end)
+- Tests: Vitest + Testing Library (unit), Playwright + axe-core (end-to-end)
 
 ## Status of user stories
 
@@ -105,8 +145,16 @@ The status of each story is kept in [docs/user-stories.md](docs/user-stories.md)
 marked **Implemented** only when every acceptance criterion passes in the running app and has
 an automated test.
 
-> **TODO (at delivery):** a one-line summary of which stories are Implemented and which are Not
-> implemented, copied from `docs/user-stories.md`.
+- **Implemented:** US-1 monthly payment, US-2 summary, US-3 schedule, US-4 prepayment, US-5
+  error messages, US-6 live editing, US-7 keyboard, screen reader and phone, US-14 role switch,
+  US-15 light and dark theme.
+- **Not implemented** (left out on purpose): US-8 recast, US-9 recurring extra payments, US-10
+  comparing two offers, US-11 export or print, US-12 fees, taxes, insurance and PMI, US-13
+  daily-interest loans.
+
+**Known gap:** text field and dropdown outlines are deliberately faint (about 1.3:1), below the
+WCAG 1.4.11 non-text contrast target of 3:1. The product owner accepted this. All text meets
+WCAG AA contrast, and every field has a visible label and a focus ring. See AC-7.6.
 
 ## How this was built
 
@@ -135,6 +183,10 @@ an automated test.
 - **Input ranges:** loan amount $1,000 to $100,000,000; APR 0% to 36% (up to 3 decimals); term
   1 to 30 years or 1 to 360 months. Full rules are in
   [docs/user-stories.md](docs/user-stories.md).
-
-> **TODO (after the design is approved):** confirm these match the built app and add any
-> assumption made during design.
+- **First payment month:** chosen from Jan 2026 to Dec 2060 and defaults to the month after
+  today. The payoff date and schedule dates follow from it. It does not change any amount.
+- **Prepayment month** is a payment number (1 to term − 1), not a calendar month. The most you
+  can prepay is the balance left after that month's regular payment.
+- **Rounding step-down:** if the rounded payment would pay the loan off a month early, it is
+  lowered by one cent so the schedule has exactly as many payments as the term (rule R4 in
+  [docs/user-stories.md](docs/user-stories.md)).

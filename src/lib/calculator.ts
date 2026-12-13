@@ -4,6 +4,8 @@
 import { buildSchedule, maxPrepayment, type Loan, type Schedule } from './amortization.ts';
 import { formatCents } from './money.ts';
 
+// Fixed messages, keyed by their ID in docs/user-stories.md. The two lowercase keys (m18, m19)
+// are functions because their text includes a number from the inputs.
 export const MESSAGES = {
   M0: 'Your monthly payment and totals will appear here.',
   M1: 'Enter a loan amount.',

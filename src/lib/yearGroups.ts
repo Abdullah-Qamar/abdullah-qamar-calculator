@@ -21,7 +21,7 @@ export interface YearGroup {
 export function groupByLoanYear(rows: Row[]): YearGroup[] {
   const groups: YearGroup[] = [];
   for (const row of rows) {
-    const year = Math.ceil(row.month / 12);
+    const year = loanYearOf(row.month);
     let group = groups[groups.length - 1];
     if (!group || group.year !== year) {
       group = {

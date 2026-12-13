@@ -48,6 +48,11 @@ function Figure({
   );
 }
 
+/** A row of the details table. */
+const ROW = '[&>*]:border-t [&>*]:border-summary-border [&>*]:py-2 [&>td]:pl-4 [&>td]:text-right';
+/** Vertical rule between figures in the bar, on screens 640 px and wider. */
+const DIVIDER = 'sm:border-l sm:border-summary-border sm:pl-4';
+
 function figures(s: Schedule, startMonth: number, startYear: number) {
   return [
     ['Monthly payment', formatCents(s.monthlyPaymentCents)],
@@ -86,8 +91,6 @@ export function SummaryBar({ role, result, startMonth, startYear }: Props) {
   const monthsSaved = prepay ? base.rows.length - prepay.schedule.rows.length : 0;
   const without = figures(base, startMonth, startYear);
   const withPrepay = prepay ? figures(prepay.schedule, startMonth, startYear) : undefined;
-  const ROW = '[&>*]:border-t [&>*]:border-summary-border [&>*]:py-2 [&>td]:pl-4 [&>td]:text-right';
-  const DIVIDER = 'sm:border-l sm:border-summary-border sm:pl-4';
 
   return shell(
     <>
