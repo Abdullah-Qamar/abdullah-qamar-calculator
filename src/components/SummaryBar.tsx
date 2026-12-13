@@ -209,7 +209,7 @@ export function SummaryBar({ role, result, startMonth, startYear }: Props) {
           aria-expanded={expanded}
           aria-controls="summary-details"
           onClick={() => setExpanded((e) => !e)}
-          className="absolute top-3.5 right-4 inline-flex h-9 w-[7.5rem] shrink-0 items-center justify-center sm:static gap-1.5 rounded-md border border-summary-border px-3 text-body font-medium transition-colors outline-none hover:bg-summary-hover focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:h-8"
+          className="absolute top-3.5 right-4 inline-flex h-9 w-[8.75rem] shrink-0 whitespace-nowrap items-center justify-center sm:static gap-1.5 rounded-md border border-summary-border px-3 text-body font-medium transition-colors outline-none hover:bg-summary-hover focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:h-8"
         >
           <ChevronUp
             aria-hidden="true"

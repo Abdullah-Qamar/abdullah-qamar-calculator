@@ -87,6 +87,19 @@ function parseMoney(raw: string, notNumber: string, tooManyPlaces: string): Pars
   return parseScaled(raw.trim().replace(/^\$/, ''), 2, notNumber, tooManyPlaces);
 }
 
+/**
+ * Tidies a money field when the user leaves it: "300000" becomes "300,000" and "1234.5" becomes
+ * "1,234.50". Anything that does not parse as a non-negative amount is returned unchanged, so its
+ * error message still describes what the user typed.
+ */
+export function formatAmountInput(raw: string): string {
+  const parsed = parseMoney(raw, '', '');
+  if (raw.trim() === '' || !parsed.ok || parsed.value < 0) return raw;
+  const whole = Math.floor(parsed.value / 100).toLocaleString('en-US');
+  const cents = parsed.value % 100;
+  return cents === 0 ? whole : `${whole}.${String(cents).padStart(2, '0')}`;
+}
+
 export function parseAmount(raw: string): Parsed<number> {
   if (raw.trim() === '') return { ok: false, message: MESSAGES.M1 };
   const parsed = parseMoney(raw, MESSAGES.M2, MESSAGES.M3);

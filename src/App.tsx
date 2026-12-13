@@ -15,6 +15,7 @@ import {
   defaultStart,
   evaluate,
   FIRST_YEAR,
+  formatAmountInput,
   LAST_YEAR,
   MESSAGES,
   MONTH_OPTIONS,
@@ -185,7 +186,10 @@ export default function App() {
                       placeholder="300,000"
                       value={values.amount}
                       onChange={(v) => set('amount', v)}
-                      onBlur={() => touch('amount')}
+                      onBlur={() => {
+                        set('amount', formatAmountInput(values.amount));
+                        touch('amount');
+                      }}
                       error={shownError('amount')}
                     />
                     <TextField
@@ -293,7 +297,10 @@ export default function App() {
                       placeholder="20,000"
                       value={values.prepayAmount}
                       onChange={(v) => set('prepayAmount', v)}
-                      onBlur={() => touch('prepayAmount')}
+                      onBlur={() => {
+                        set('prepayAmount', formatAmountInput(values.prepayAmount));
+                        touch('prepayAmount');
+                      }}
                       error={prepaymentDisabled ? undefined : shownError('prepayAmount')}
                       disabled={prepaymentDisabled}
                     />
