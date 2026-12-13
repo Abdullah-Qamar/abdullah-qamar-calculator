@@ -22,8 +22,9 @@ Runs locally only, with no paid accounts, API keys or cloud services.
 - Design and Quality never merge into `main` themselves. They hand off to Testing.
 - After every merge into `main`, the Design and Quality branches rebase or merge from `main`
   before their next handoff.
-- There is no git remote yet. "Push" means merge into local `main`. Do not add a remote or
-  push anywhere unless the user asks.
+- Remote: `origin` is the public GitHub repo
+  https://github.com/Abdullah-Qamar/abdullah-qamar-calculator. Only `main` is pushed, and
+  only when the user asks. Session branches (`claude/*`, `gate/*`) stay local.
 
 ## Handoff: Design → Testing
 
