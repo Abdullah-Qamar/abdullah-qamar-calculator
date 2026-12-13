@@ -7,7 +7,7 @@ export function Label({ className, ...props }: React.ComponentProps<typeof Label
     <LabelPrimitive.Root
       data-slot="label"
       className={cn(
-        'text-sm leading-none font-medium select-none peer-disabled:opacity-50 group-data-[disabled=true]:opacity-50',
+        'pl-0.5 text-label font-medium text-subtle-foreground select-none group-data-[disabled=true]:opacity-50',
         className,
       )}
       {...props}

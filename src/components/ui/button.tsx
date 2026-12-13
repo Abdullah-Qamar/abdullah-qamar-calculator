@@ -3,22 +3,21 @@ import { Slot } from 'radix-ui';
 import type * as React from 'react';
 import { cn } from '@/lib/utils';
 
+// 32px controls (36px under 640px for touch), 6px radius, medium weight, flat.
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md text-body font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:ring-[3px] focus-visible:ring-ring/35 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          'bg-primary text-primary-foreground shadow-[0_1px_0_0_rgb(255_255_255/0.15)_inset,0_6px_16px_-6px_var(--primary)] hover:bg-primary/90 active:translate-y-px',
-        outline:
-          'border border-border bg-card shadow-xs hover:bg-muted hover:text-foreground active:translate-y-px',
-        ghost: 'hover:bg-muted hover:text-foreground',
+          'bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] hover:bg-primary-hover',
+        outline: 'border border-input bg-card text-foreground hover:bg-muted',
+        ghost: 'text-muted-foreground hover:bg-muted hover:text-foreground',
       },
       size: {
-        default: 'h-10 px-4',
-        sm: 'h-8 gap-1.5 rounded-md px-3',
-        lg: 'h-11 px-6 text-base',
-        icon: 'size-9',
+        default: 'h-9 px-3 sm:h-8',
+        sm: 'h-8 px-2.5 sm:h-7',
+        icon: 'size-9 sm:size-8',
       },
     },
     defaultVariants: { variant: 'default', size: 'default' },

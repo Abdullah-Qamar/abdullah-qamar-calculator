@@ -44,20 +44,20 @@ export function TextField({
   const describedBy = [errorId, hintId].filter(Boolean).join(' ') || undefined;
 
   return (
-    <div className={cn('grid content-start gap-2', className)} data-disabled={disabled}>
+    <div className={cn('group grid content-start gap-1.5', className)} data-disabled={disabled}>
       <Label htmlFor={id}>{label}</Label>
       <div className="flex gap-2">
         <div
           className={cn(
-            'flex flex-1 items-center rounded-lg border border-input bg-card shadow-xs transition-[color,box-shadow,border-color]',
-            'focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/40',
+            'flex h-9 flex-1 items-center rounded-md border border-input bg-card transition-[border-color,box-shadow] sm:h-8',
+            'hover:border-placeholder/60 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/25 focus-within:hover:border-ring',
             error &&
-              'border-destructive focus-within:border-destructive focus-within:ring-destructive/25',
-            disabled && 'opacity-50',
+              'border-destructive hover:border-destructive focus-within:border-destructive focus-within:ring-destructive/20 focus-within:hover:border-destructive',
+            disabled && 'bg-muted opacity-60',
           )}
         >
           {prefix && (
-            <span className="pl-3 text-muted-foreground" aria-hidden="true">
+            <span className="pl-2.5 text-subtle-foreground" aria-hidden="true">
               {prefix}
             </span>
           )}
@@ -72,10 +72,10 @@ export function TextField({
             aria-describedby={describedBy}
             onChange={(e) => onChange(e.target.value)}
             onBlur={onBlur}
-            className={cn(prefix && 'pl-1.5', suffix && 'pr-1.5')}
+            className={cn(prefix && 'pl-1', suffix && 'pr-1')}
           />
           {suffix && (
-            <span className="pr-3 text-muted-foreground" aria-hidden="true">
+            <span className="pr-2.5 text-subtle-foreground" aria-hidden="true">
               {suffix}
             </span>
           )}
@@ -85,14 +85,14 @@ export function TextField({
       {error && (
         <p
           id={errorId}
-          className="flex items-start gap-1.5 text-sm text-destructive motion-safe:animate-in motion-safe:fade-in"
+          className="flex items-start gap-1.5 pl-0.5 text-label text-destructive motion-safe:animate-in motion-safe:fade-in"
         >
-          <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <CircleAlert className="mt-px size-3.5 shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </p>
       )}
       {hint && !error && (
-        <p id={hintId} className="text-sm text-muted-foreground">
+        <p id={hintId} className="pl-0.5 text-label text-subtle-foreground">
           {hint}
         </p>
       )}

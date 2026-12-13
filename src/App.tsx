@@ -1,10 +1,9 @@
-import { CalendarClock, Landmark } from 'lucide-react';
+import { Calculator, Info } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { ScheduleSection, type ScheduleSnapshot } from '@/components/ScheduleSection';
 import { SummaryBar } from '@/components/SummaryBar';
 import { TextField } from '@/components/TextField';
-import { Badge } from '@/components/ui/badge';
-import { Card } from '@/components/ui/card';
+import { Section } from '@/components/Section';
 import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
 import {
@@ -93,32 +92,36 @@ export default function App() {
       : 'Payment 1 is your first payment month.';
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-8 pb-48 sm:px-6 sm:pt-12">
-      <header className="mb-8">
-        <div className="mb-3 flex items-center gap-2">
-          <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-[0_6px_16px_-6px_var(--primary)]">
-            <Landmark className="size-5" aria-hidden="true" />
-          </span>
-          <Badge variant="outline">USD · fixed rate</Badge>
-        </div>
-        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          Loan Payment &amp; Prepayment Calculator
-        </h1>
-        <p className="mt-2 max-w-2xl text-muted-foreground text-pretty">
-          See the monthly payment and true cost of a fixed-rate loan, and what one extra lump-sum
-          payment would save.
-        </p>
+    <div className="min-h-dvh pb-40">
+      <header className="sticky top-0 z-30 flex h-12 items-center gap-2 border-b border-border bg-background/90 px-4 backdrop-blur-md">
+        <Calculator className="size-4 text-subtle-foreground" aria-hidden="true" />
+        <span className="text-body font-medium">Loan calculator</span>
+        <span className="ml-auto text-label text-subtle-foreground">USD · fixed rate</span>
       </header>
 
-      <main className="grid grid-cols-[minmax(0,1fr)] gap-6">
-        <Card>
-          <form noValidate onSubmit={(e) => e.preventDefault()}>
-            <fieldset className="p-5 sm:p-6">
-              <legend className="sr-only">Your loan</legend>
-              <h2 className="mb-5 text-lg font-semibold tracking-tight" aria-hidden="true">
-                Your loan
-              </h2>
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <main className="mx-auto grid max-w-[768px] grid-cols-[minmax(0,1fr)] gap-10 px-4 pt-10 sm:pt-16">
+        <div className="grid gap-6">
+          <div>
+            <h1 className="text-title font-semibold tracking-tight">
+              Loan Payment &amp; Prepayment Calculator
+            </h1>
+            <p className="mt-0.5 text-body text-muted-foreground">
+              See the monthly payment and true cost of a fixed-rate loan, and what one extra
+              lump-sum payment would save.
+            </p>
+          </div>
+          <hr className="border-border" />
+        </div>
+
+        <form noValidate onSubmit={(e) => e.preventDefault()} className="grid gap-10">
+          <fieldset>
+            <legend className="sr-only">Your loan</legend>
+            <Section
+              id="loan-title"
+              title="Your loan"
+              description="The amount you borrow, the yearly rate and how long you'll pay."
+            >
+              <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
                 <TextField
                   id="amount"
                   label="Loan amount"
@@ -160,7 +163,7 @@ export default function App() {
                     </NativeSelect>
                   }
                 />
-                <div className="grid content-start gap-2">
+                <div className="grid content-start gap-1.5">
                   <Label htmlFor="start-month">First payment month</Label>
                   <div className="flex gap-2">
                     <NativeSelect
@@ -190,33 +193,23 @@ export default function App() {
                   </div>
                 </div>
               </div>
-            </fieldset>
+            </Section>
+          </fieldset>
 
-            <fieldset
-              disabled={prepaymentDisabled}
-              className="rounded-b-2xl border-t border-dashed border-border bg-muted/40 p-5 sm:p-6"
+          <fieldset disabled={prepaymentDisabled}>
+            <legend className="sr-only">One-time prepayment (optional)</legend>
+            <Section
+              id="prepay-title"
+              title="One-time prepayment"
+              description="Optional. Paid on top of the regular payment: your monthly payment stays the same and the loan ends sooner."
             >
-              <legend className="sr-only">One-time prepayment (optional)</legend>
-              <div
-                className="mb-5 flex flex-wrap items-baseline justify-between gap-2"
-                aria-hidden="true"
-              >
-                <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-                  <CalendarClock className="size-5 text-primary" />
-                  One-time prepayment
-                  <span className="text-sm font-normal text-muted-foreground">(optional)</span>
-                </h2>
-              </div>
-              <p className="-mt-3 mb-5 text-sm text-muted-foreground">
-                Paid on top of the regular payment. Your monthly payment stays the same and the loan
-                ends sooner.
-              </p>
               {prepaymentDisabled && (
-                <p className="mb-5 rounded-lg bg-warning-soft px-3 py-2 text-sm text-warning">
+                <p className="flex items-center gap-2 rounded-lg border border-border bg-muted px-3 py-2.5 text-body">
+                  <Info className="size-4 shrink-0 text-subtle-foreground" aria-hidden="true" />
                   {MESSAGES.M20}
                 </p>
               )}
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
                 <TextField
                   id="prepay-amount"
                   label="Prepayment amount"
@@ -241,9 +234,9 @@ export default function App() {
                   disabled={prepaymentDisabled}
                 />
               </div>
-            </fieldset>
-          </form>
-        </Card>
+            </Section>
+          </fieldset>
+        </form>
 
         <ScheduleSection
           snapshot={snapshot}
@@ -252,7 +245,8 @@ export default function App() {
           onBuild={buildSchedule}
         />
 
-        <p className="text-sm text-muted-foreground">
+        <p className="flex gap-2 rounded-lg border border-border bg-muted px-3 py-2.5 text-body text-muted-foreground">
+          <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           An estimate, not a quote. It leaves out taxes, insurance, PMI, fees and points, and
           charges interest monthly at APR ÷ 12.
         </p>
