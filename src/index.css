@@ -1,109 +1,214 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+
+/*
+  Design tokens, extracted from the reference screenshots (a neutral, flat settings UI).
+  Hex values were sampled from the screenshots. Sizes were measured there and divided by the
+  screenshots' ~1.1x scale. Where a sampled colour fails WCAG 2.2 AA for its use, the token is
+  darkened and the sampled value is noted beside it.
+
+  Character: white or near-black canvas, near-zero chroma greys, one blue accent, 1px hairline
+  borders instead of shadows, small 6px radii, Inter at 14px.
+*/
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Surfaces */
+  --background: #ffffff; /* page */
+  --surface-subtle: #fbfbfb; /* sidebar-like panels, sampled #fcfbfc */
+  --surface-muted: #f5f5f5; /* read-only inputs (#fafafa), table header, hover */
+  --surface-active: #f1f1f1; /* selected nav item */
+  --card: #ffffff;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Text */
+  --foreground: #0a0a0a; /* headings and values, sampled #050807 / #0f0f0f */
+  --muted-foreground: #5a5a5a; /* descriptions, sampled #585858 */
+  --subtle-foreground: #737373; /* field labels; sampled #818181 is 3.9:1, under AA */
+  --placeholder: #9a9a9a;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Lines */
+  --border: #ebebeb; /* hairlines; sampled #eeeeee–#f3f3f3 (compression softens 1px lines) */
+  --input: #e4e4e4; /* control borders */
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  /* Accent */
+  --primary: #266ef3; /* sampled; white text 4.6:1 */
+  --primary-hover: #1f5fd6;
+  --primary-foreground: #ffffff;
+  --ring: #266ef3;
+
+  /* Status */
+  --success: #1f7a4d;
+  --success-soft: #e8f5ee;
+  --warning: #8a5a00;
+  --warning-soft: #fff6e0;
+  --destructive: #d93636; /* sampled button #fd5555 is 3.2:1 with white text, under AA */
+
+  /* Header illustration: soft white keypad. Low-contrast on purpose, so it stays quiet. */
+  --illu-plate-1: #fefefe;
+  --illu-plate-2: #f6f6f6;
+  --illu-plate-3: #eae9e8;
+  --illu-plate-4: #dddcda;
+  --illu-plate-5: #d0cfcb;
+  --illu-plate-edge: rgb(0 0 0 / 0.04);
+  --illu-key-1: #fdfdfd;
+  --illu-key-2: #f4f4f3;
+  --illu-key-3: #e7e6e5;
+  --illu-key-4: #dfdedc;
+  --illu-key-5: #e3e2e0;
+  --illu-key-rim: rgb(255 255 255 / 0.12);
+  --illu-edge-top: rgb(0 0 0 / 0.05);
+  --illu-edge-bottom: rgb(0 0 0 / 0.12);
+  --illu-shade: #2a251e;
+  --illu-shadow: rgb(30 28 25 / 0.3);
+  --illu-halo: rgb(255 255 255 / 0.45);
+  --illu-lip: rgb(255 255 255 / 0.35);
+  --illu-groove-wall: #e3e2e0;
+  --illu-groove-rim: #d4d2d0;
+  --illu-groove-floor: #edeceb;
+  --illu-glow: #ffffff;
+  --illu-core: #ffffff;
+
+  /* Inverted surface for the floating summary bar and tooltips: near-black on light pages. */
+  --summary: #0a0a0a;
+  --summary-foreground: #fafafa;
+  --summary-muted: #a3a3a3;
+  --summary-border: rgb(255 255 255 / 0.1);
+  --summary-hover: rgb(255 255 255 / 0.08);
+  --summary-success: #7fd8aa;
+
+  /* Depth: flat. Only floating layers get a shadow. */
+  --shadow-float: 0 8px 24px -8px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.04);
+
+  color-scheme: light;
+}
+
+/* Dark tokens. The theme menu sets data-theme on <html>; "System" resolves to the OS setting. */
+:root[data-theme='dark'] {
+  --background: #0f1112; /* sampled */
+  --surface-subtle: #0c0c0c; /* sidebar, sampled */
+  --surface-muted: #161819; /* read-only inputs, sampled */
+  --surface-active: #171717; /* selected nav item, sampled */
+  --card: #0f1112; /* cards share the page colour, outlined by a border */
+
+  --foreground: #f3f5f7; /* sampled #f3f5f7 / #f8fafb */
+  --muted-foreground: #a2a2a2; /* sampled */
+  --subtle-foreground: #8a8c8e; /* labels; sampled #7d7f81 is 4.7:1, raised a little */
+  --placeholder: #6f7274;
+
+  --border: #1e2021; /* sampled #17191a–#212325 */
+  --input: #232527; /* sampled #212325 */
+
+  --primary: #256cec; /* sampled button centre */
+  --primary-hover: #3a7cf0;
+  --primary-foreground: #ffffff;
+  --ring: #4a86f0;
+
+  --success: #7bbe9e; /* sampled "Current session" */
+  --success-soft: #15261e;
+  --warning: #e6c27a;
+  --warning-soft: #2a2312;
+  --destructive: #e5737a; /* sampled icon #ba7278, brightened for text contrast */
+
+  /* Illustration: graphite keypad, glyphs dimly lit from within. */
+  --illu-plate-1: #37393c;
+  --illu-plate-2: #2e3033;
+  --illu-plate-3: #25272a;
+  --illu-plate-4: #1d1f21;
+  --illu-plate-5: #17181a;
+  --illu-plate-edge: rgb(255 255 255 / 0.05);
+  --illu-key-1: #313336;
+  --illu-key-2: #2a2c2f;
+  --illu-key-3: #232528;
+  --illu-key-4: #1e2022;
+  --illu-key-5: #222426;
+  --illu-key-rim: rgb(255 255 255 / 0.035);
+  --illu-edge-top: rgb(255 255 255 / 0.07);
+  --illu-edge-bottom: rgb(0 0 0 / 0.45);
+  --illu-shade: #000000;
+  --illu-shadow: rgb(0 0 0 / 0.55);
+  --illu-halo: rgb(255 255 255 / 0.025);
+  --illu-lip: rgb(255 255 255 / 0.07);
+  --illu-groove-wall: #161719;
+  --illu-groove-rim: #0e0f10;
+  --illu-groove-floor: #1c1e20;
+  --illu-glow: rgb(205 218 242 / 0.16);
+  --illu-core: rgb(228 234 246 / 0.5);
+
+  /* Lighter grey than the page so the floating bar stands forward in dark mode. */
+  --summary: #2a2c2e;
+  --summary-foreground: #f5f6f7;
+  --summary-muted: #b4b6b8;
+  --summary-border: rgb(255 255 255 / 0.09);
+  --summary-hover: rgb(255 255 255 / 0.08);
+  --summary-success: #8fdcb6;
+
+  --shadow-float: 0 8px 28px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.02);
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* Radii: badges 4px, controls 6px, cards 8px, floating bar 12px. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-muted: var(--surface-muted);
+  --color-active: var(--surface-active);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-placeholder: var(--placeholder);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-destructive: var(--destructive);
+
+  --color-summary: var(--summary);
+  --color-summary-foreground: var(--summary-foreground);
+  --color-summary-muted: var(--summary-muted);
+  --color-summary-border: var(--summary-border);
+  --color-summary-hover: var(--summary-hover);
+  --color-summary-success: var(--summary-success);
+
+  --shadow-float: var(--shadow-float);
+
+  /* Type: Inter. Sizes measured from cap heights. */
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --text-label: 12px; /* field labels, group labels */
+  --text-label--line-height: 16px;
+  --text-body: 14px; /* body, inputs, nav, buttons */
+  --text-body--line-height: 20px;
+  --text-section: 16px; /* section titles */
+  --text-section--line-height: 24px;
+  --text-title: 24px; /* page title */
+  --text-title--line-height: 32px;
+  --text-figure: 28px; /* the headline monthly payment (calculator-specific) */
+  --text-figure--line-height: 34px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  body {
+    @apply bg-background font-sans text-body text-foreground;
+    font-feature-settings:
+      'cv11' 1,
+      'tnum' 0;
   }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }
