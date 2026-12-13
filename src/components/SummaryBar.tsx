@@ -13,7 +13,11 @@ interface Props {
   startYear: number;
 }
 
-/** A figure whose value fades in when it changes, so live updates are noticeable but calm. */
+/**
+ * A figure whose value fades in when it changes, so live updates are noticeable but calm.
+ * Callers reserve a min width in `ch` (digits are tabular, so width depends only on the number
+ * of characters), so the figures and dividers don't shift as values change.
+ */
 function Figure({
   label,
   value,
@@ -92,7 +96,12 @@ export function SummaryBar({ role, result, startMonth, startYear }: Props) {
           id="summary-details"
           className="max-h-[55vh] overflow-auto border-b border-summary-border px-5 pt-4 pb-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1"
         >
-          <table className="w-full text-body tabular-nums">
+          <table className="w-full text-body tabular-nums sm:table-fixed">
+            <colgroup>
+              <col />
+              <col className="sm:w-44" />
+              {withPrepay && <col className="sm:w-44" />}
+            </colgroup>
             <caption className="pb-2 text-left text-section font-semibold">Loan summary</caption>
             {withPrepay && (
               <thead>
@@ -139,7 +148,7 @@ export function SummaryBar({ role, result, startMonth, startYear }: Props) {
           <Figure
             label="Monthly payment"
             value={formatCents(current.monthlyPaymentCents)}
-            valueClassName="text-figure tracking-tight"
+            valueClassName="text-figure tracking-tight sm:min-w-[10ch]"
             className="col-span-2 shrink-0 pr-1 sm:col-span-1"
           />
           {role === 'officer' ? (
@@ -147,13 +156,14 @@ export function SummaryBar({ role, result, startMonth, startYear }: Props) {
               <Figure
                 label="Final payment"
                 value={formatCents(current.finalPaymentCents)}
+                valueClassName="sm:min-w-[10ch]"
                 className={cn('hidden sm:grid', DIVIDER)}
               />
               <Figure
                 label="Total interest"
                 animKey={`${current.totalInterestCents}-${interestSaved}`}
                 className={DIVIDER}
-                valueClassName="overflow-visible"
+                valueClassName="overflow-visible sm:min-w-[13ch]"
                 value={
                   <>
                     {formatCents(current.totalInterestCents)}
@@ -168,18 +178,30 @@ export function SummaryBar({ role, result, startMonth, startYear }: Props) {
               <Figure
                 label="Total paid"
                 value={formatCents(current.totalPaidCents)}
+                valueClassName="sm:min-w-[13ch]"
                 className={cn('hidden sm:grid', DIVIDER)}
               />
-              <Figure label="Payoff" value={payoff} className={DIVIDER} />
+              <Figure
+                label="Payoff"
+                value={payoff}
+                className={DIVIDER}
+                valueClassName="sm:min-w-[8ch]"
+              />
             </>
           ) : (
             <>
               <Figure
                 label="Total interest"
                 value={formatCents(current.totalInterestCents)}
+                valueClassName="sm:min-w-[13ch]"
                 className={cn('hidden sm:grid', DIVIDER)}
               />
-              <Figure label="Payoff" value={payoff} className={DIVIDER} />
+              <Figure
+                label="Payoff"
+                value={payoff}
+                className={DIVIDER}
+                valueClassName="sm:min-w-[8ch]"
+              />
               {prepay && (
                 <Figure
                   label="You save"
@@ -192,8 +214,8 @@ export function SummaryBar({ role, result, startMonth, startYear }: Props) {
                         className="hidden size-4 shrink-0 sm:block"
                         aria-hidden="true"
                       />
-                      {formatCents(interestSaved)}
-                      <span className="basis-full text-body font-medium text-summary-muted sm:basis-auto">
+                      <span className="sm:min-w-[11ch]">{formatCents(interestSaved)}</span>
+                      <span className="basis-full text-body font-medium text-summary-muted sm:min-w-[14ch] sm:basis-auto">
                         <span className="hidden sm:inline">· </span>
                         {monthsSaved} mo sooner
                       </span>

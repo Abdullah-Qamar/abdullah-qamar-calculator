@@ -32,14 +32,14 @@ These rules apply to every story. They are written once here so the criteria can
 
 ## Input rules
 
-| Input               | Accepted                                                                                                     | Range                                   |
-| ------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
-| Loan amount         | Digits with optional commas, an optional leading `$` and up to 2 decimals. Spaces at either end are ignored. | $1,000 to $100,000,000                  |
-| Interest rate (APR) | Digits with up to 3 decimals and an optional trailing `%`. Spaces at either end are ignored.                 | 0% to 36%                               |
-| Loan term           | A whole number, with a unit dropdown: Years (default) or Months                                              | 1 to 30 years, or 1 to 360 months       |
-| First payment month | A month dropdown and a year dropdown. The default is the month after today.                                  | Jan 2026 to Dec 2060                    |
-| Prepayment amount   | Optional. Same format as the loan amount.                                                                    | More than $0.00, up to the R7 maximum   |
-| Prepayment month    | Optional. A whole number (a payment number, not a calendar month).                                           | 1 to (number of months in the term − 1) |
+| Input               | Accepted                                                                                                                                                                                             | Range                                   |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Loan amount         | Digits with optional commas, an optional leading `$` and up to 2 decimals. Spaces at either end are ignored. When the field is left, a valid amount is rewritten with comma separators (see AC-1.9). | $1,000 to $100,000,000                  |
+| Interest rate (APR) | Digits with up to 3 decimals and an optional trailing `%`. Spaces at either end are ignored.                                                                                                         | 0% to 36%                               |
+| Loan term           | A whole number, with a unit toggle inside the field: Years (default) or Months. Each click switches the unit.                                                                                        | 1 to 30 years, or 1 to 360 months       |
+| First payment month | A month dropdown and a year dropdown. The default is the month after today.                                                                                                                          | Jan 2026 to Dec 2060                    |
+| Prepayment amount   | Optional. Same format as the loan amount, and rewritten the same way when the field is left.                                                                                                         | More than $0.00, up to the R7 maximum   |
+| Prepayment month    | Optional. A whole number (a payment number, not a calendar month).                                                                                                                                   | 1 to (number of months in the term − 1) |
 
 ## Fixed messages
 
@@ -110,6 +110,12 @@ The criteria use these inputs. All of them use a first payment month of Jan 2027
   (3 decimal places are accepted).
 - **AC-1.8** Given the page has just loaded, then all input fields are empty, no error
   messages are shown, and the results area shows M0.
+- **AC-1.9** Given a loan amount or prepayment amount that parses as a number (whatever its
+  range), when the field is left, then it is rewritten with comma separators and no `$`:
+  `300000` becomes `300,000`, `$300000` becomes `300,000`, `1234.5` becomes `1,234.50` and
+  `20000.00` becomes `20,000`. Text that does not parse (for example `abc` or `1.234`) and
+  negative amounts are left as typed. Rewriting never changes whether the value is valid or
+  any result.
 
 ## US-2. See a loan summary
 
@@ -119,6 +125,10 @@ The criteria use these inputs. All of them use a first payment month of Jan 2027
 
 > As a borrower, I want to see the total interest, the total I'll pay and when the loan ends,
 > so I understand what the loan really costs.
+
+The summary is a bar fixed to the bottom of the screen. The bar shows the headline figures for
+the chosen role (AC-2.10). Its **Details** button opens the full summary table, which is where
+AC-2.1 to AC-2.8 read their figures. All summary figures update as the user types.
 
 **Acceptance criteria**
 
@@ -137,10 +147,10 @@ The criteria use these inputs. All of them use a first payment month of Jan 2027
   shows **May 2060** and no other summary figure changes.
 - **AC-2.6** Given any valid inputs, then total paid = loan amount + total interest, to the
   cent.
-- **AC-2.7** Given there is no valid prepayment, then the summary has a single column of
+- **AC-2.7** Given there is no valid prepayment, then the details table has a single column of
   figures: monthly payment, final payment, total interest, total paid, number of payments
   and payoff date.
-- **AC-2.8** Given a valid prepayment, then the summary has two columns, **Without
+- **AC-2.8** Given a valid prepayment, then the details table has two columns, **Without
   prepayment** and **With prepayment**, each with the same six figures as AC-2.7. Below them
   are two more rows: **Interest saved** and **Months saved** (R9). The monthly payment is the
   same in both columns (R6).
@@ -148,8 +158,26 @@ The criteria use these inputs. All of them use a first payment month of Jan 2027
   2060 and nothing earlier, and on page load the month and year are set to the month after
   today.
 
-> **Design note:** the before/after layout in AC-2.8 may change during UI design. If it
-> does, this criterion and US-4 are updated before the story is marked Implemented.
+- **AC-2.10** Given valid inputs, then the bar shows these figures (with a valid prepayment,
+  the figures are the ones with the prepayment):
+
+  | Role         | Figures in the bar                                                                                                                            | Hidden below 640 px wide  |
+  | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+  | Borrower     | Monthly payment, Total interest, Payoff, and with a valid prepayment **You save**: the interest saved and "{months saved} mo sooner"          | Total interest            |
+  | Loan officer | Monthly payment, Final payment, Total interest (with "−{interest saved} saved" under it when there is a valid prepayment), Total paid, Payoff | Final payment, Total paid |
+
+  Every figure hidden on a narrow screen is still in the details table.
+
+- **AC-2.11** Given the bar, when **Details** is pressed, then the details table opens above
+  the figures, the button reads **Hide details** on one line and has `aria-expanded="true"`,
+  and the button's width and the figures' positions do not change. Pressing it again closes
+  the table.
+- **AC-2.12** Given any input is empty or invalid, then the bar shows only M0.
+- **AC-2.13** Given a screen at least 640 px wide, when the figures change (for example the term
+  unit is switched between Years and Months), then each figure in the bar and each value column
+  in the details table keeps its position and width, as long as the new values have no more
+  characters than: monthly and final payment 10 (`$10,861.50`), total interest and total paid
+  13 (`$1,234,567.89`), interest saved 11, payoff date 8.
 
 ## US-3. See the month-by-month schedule
 
@@ -162,21 +190,39 @@ The criteria use these inputs. All of them use a first payment month of Jan 2027
 
 **Acceptance criteria**
 
-- **AC-3.1** Given E1, then the schedule has **360** payment rows, plus a header row and a
-  totals row. The columns are Month, Date, Payment, Principal, Interest, Extra payment and
-  Balance.
+The schedule is shown on request, not while typing: the **Show schedule** button builds it
+from the current inputs. Payments are grouped by loan year (payments 1–12 are Year 1, 13–24
+are Year 2, and so on). Each year row shows the year's dates and its totals, and expands to
+show its monthly rows.
+
+- **AC-3.1** Given E1, when **Show schedule** is pressed and every year is expanded, then the
+  schedule has **30** year rows and **360** payment rows, plus a header row and a totals row.
+  The columns are Month, Date, Payment, Principal, Interest, Extra payment and Balance. The
+  line above the table reads "360 payments · 30 years".
 - **AC-3.2** Given E1, then row 1 shows: Month **1**, Date **Jan 2027**, Payment
   **$1,896.20**, Principal **$271.20**, Interest **$1,625.00**, Extra payment **$0.00**,
   Balance **$299,728.80**.
 - **AC-3.3** Given E1, then row 360 shows: Date **Dec 2056**, Payment **$1,900.91**, Interest
   **$10.24**, Principal **$1,890.67**, Balance **$0.00**.
-- **AC-3.4** Given any valid inputs, then the totals row shows: Payment total = total paid in
-  the summary, Interest total = total interest in the summary, Principal total = the loan
-  amount, and the last row's balance is **$0.00**.
+- **AC-3.4** Given any valid inputs without a prepayment, then the totals row shows: Payment
+  total = total paid in the summary, Interest total = total interest in the summary,
+  Principal total = the loan amount, and the last row's balance is **$0.00**.
 - **AC-3.5** Given any valid inputs, then on every row, Principal + Interest = Payment, and the
   balance equals the previous row's balance − Principal − Extra payment.
-- **AC-3.6** Given the schedule is longer than the screen, then the header row stays visible
-  while scrolling through the schedule.
+- **AC-3.6** Given the schedule is taller than 70% of the screen, then it scrolls inside its
+  own box, and the header row and the totals row stay visible while scrolling.
+- **AC-3.7** Given a schedule is shown, then the years open by default depend on the role:
+  for a Borrower every year is collapsed except the year with the prepayment (if any); for a
+  Loan Officer every year is expanded. **Expand all** / **Collapse all** opens or closes every
+  year, and each year row is a button with `aria-expanded`. The defaults are applied again
+  when a new schedule is shown or the role changes.
+- **AC-3.8** Given each year row, then it shows the year's date range (for example "Jan 2027 –
+  Dec 2027"), the sums of Payment, Principal, Interest and Extra payment for that year, and
+  the balance at the end of the year.
+- **AC-3.9** Given no schedule has been shown yet, then the section shows a line of text and no
+  table: "Enter a valid loan amount, interest rate and term, then show the schedule." while
+  the inputs are invalid (and **Show schedule** is disabled), or "The summary updates as you
+  type. Show the schedule when you want the month-by-month detail." once they are valid.
 
 ## US-4. See what one lump-sum prepayment saves
 
@@ -207,13 +253,15 @@ The criteria use these inputs. All of them use a first payment month of Jan 2027
 - **AC-4.6** Given a valid prepayment, then the summary switches to the two-column layout of
   AC-2.8, and the **Without prepayment** column shows the same figures as before the
   prepayment was entered.
-- **AC-4.7** Given a valid prepayment, then the schedule is the schedule with the prepayment.
-  Its caption reads "Schedule with a {amount} prepayment in month {k}". The prepayment month's
-  row shows the amount in the Extra payment column, and the Month column reads
-  "{k} (prepayment)".
-- **AC-4.8** Given a valid prepayment, then the payments in the schedule (including the extra
-  payment) add up to the total paid with the prepayment, and the last row's balance is
-  **$0.00**.
+- **AC-4.7** Given a valid prepayment, when the schedule is shown, then it is the schedule with
+  the prepayment. Its table caption (read by screen readers) reads "Schedule with a {amount}
+  prepayment in month {k}". The year containing the prepayment is marked with a
+  **Prepayment** badge. The prepayment month's row shows the amount in the Extra payment
+  column, and the Month column reads "{k} (prepayment)".
+- **AC-4.8** Given a valid prepayment, then in the totals row the Payment total (which
+  includes the extra payment) = the total paid with the prepayment, Principal total + Extra
+  payment total = the loan amount, and the last row's balance is **$0.00**. In each year row
+  and month row, Payment is the regular payment only; the extra payment is in its own column.
 - **AC-4.9** Given both prepayment fields are empty, then the summary has a single column
   (AC-2.7), no prepayment error is shown, and the schedule caption reads "Payment schedule".
 - **AC-4.10** Given E5 (a 1-month loan), then the prepayment fields are disabled and M20 is
@@ -284,8 +332,10 @@ updates as the user types and disappears as soon as the value is valid.
   | `5000`    | `360` | none                                                       | M18 with n − 1 = 359 |
   | `300000`  | `12`  | M19: "The most you can prepay in month 12 is $296,646.88." | none                 |
 
-- **AC-5.5** Given any input is empty or invalid, then the results area shows M0 and no
-  summary or schedule is shown.
+- **AC-5.5** Given any input is empty or invalid, then the summary bar shows M0 and no figures,
+  and **Show schedule** is disabled. A schedule that was already shown stays on the page but is
+  marked out of date (AC-6.8), with the message "Out of date: fix the inputs above, then
+  update the schedule." and **Update schedule** disabled.
 - **AC-5.6** Given the loan inputs are valid and the prepayment is invalid or only half
   entered, then the summary has a single column (AC-2.7) and the schedule is the one without
   the prepayment.
@@ -306,11 +356,13 @@ updates as the user types and disappears as soon as the value is valid.
 
 **Acceptance criteria**
 
-- **AC-6.1** Given E1 is showing, when the term is changed to 15 (years), then without
-  pressing a button the monthly payment, summary and schedule update. The schedule has
-  **180** rows.
+- **AC-6.1** Given E1 with the schedule shown, when the term is changed to 15 (years), then
+  without pressing a button the monthly payment and summary update, and the schedule is marked
+  out of date (AC-6.8). When **Update schedule** is pressed, the schedule has **180** payment
+  rows.
 - **AC-6.2** Given E1 is showing, when the APR is changed to `7`, then the monthly payment
-  updates. No Calculate button exists on the page.
+  updates. No Calculate button exists on the page; the only button that recalculates
+  anything is the schedule's.
 - **AC-6.3** Given E1 is showing, when the loan amount is cleared, then the results disappear
   and M0 is shown. When `300000` is typed again, the E1 results reappear.
 - **AC-6.4** Given E1 with a valid prepayment in month 200, when the term is changed to 10
@@ -319,10 +371,20 @@ updates as the user types and disappears as soon as the value is valid.
 - **AC-6.5** Given E2 with a prepayment of $5,000 in month 12, when the loan amount is changed
   to `5000`, then M19 is shown on the prepayment amount ("The most you can prepay in month 12
   is $4,134.46."), and the summary goes back to a single column.
-- **AC-6.6** Given a term of `30` in Years, when the unit is changed to Months, then the value
-  stays `30`, the term is treated as 30 months, and the results update (30 payments).
+- **AC-6.6** Given a term of `30` in Years, when the unit toggle (labelled "Years, switch to
+  months") is pressed, then it reads **Months**, the value stays `30`, the term is treated as
+  30 months, and the results update (30 payments). Pressing it again switches back to Years.
+  The toggle keeps the same width for both units.
 - **AC-6.7** Given an invalid field showing an error, when the value is corrected, then the
   error disappears and the results appear, without leaving the field.
+- **AC-6.8** Given a schedule is shown, when any input changes the result, then the schedule
+  is marked out of date: a status message (`role="status"`) reads "Out of date: your inputs
+  changed. Update the schedule to see the new figures.", every money figure and the payment
+  count are replaced by "—", the table is dimmed, and the button reads **Update schedule**.
+  The schedule never changes while the user types.
+- **AC-6.9** Given a schedule marked out of date, when the inputs are changed back to the
+  values it was built from, then it is no longer marked out of date, without pressing a
+  button.
 
 ## US-7. Use the calculator by keyboard, screen reader or phone
 
@@ -348,6 +410,47 @@ updates as the user types and disappears as soon as the value is valid.
 - **AC-7.5** Given a 375 px wide screen with E1 showing, then the page does not scroll
   sideways. The schedule scrolls sideways inside its own container if it needs to.
 - **AC-7.6** Given the page, then the text and essential graphics meet WCAG 2.2 AA contrast.
+
+## US-14. Choose my role
+
+**Status:** Planned
+**Roles:** Borrower, Loan Officer
+**Jobs:** J4, J5
+
+> As a loan officer, I want to tell the calculator I'm quoting a customer, so it shows the
+> figures I quote from first.
+
+**Acceptance criteria**
+
+- **AC-14.1** Given the page, then the top bar has a two-option switch labelled "I am a" with
+  **Borrower** and **Loan officer** ("Officer" below 640 px wide). Borrower is selected on the
+  first visit.
+- **AC-14.2** Given a role is chosen, when the page is reloaded, then the same role is
+  selected (it is remembered in this browser).
+- **AC-14.3** Given the role changes, then the intro text, the section info tips and the
+  footnote under the schedule change to that role's wording; the summary bar shows that role's
+  figures (AC-2.10); and the schedule's open years follow that role's default (AC-3.7).
+- **AC-14.4** Given any inputs, when the role changes, then no calculated figure changes.
+
+## US-15. Use a light or dark theme
+
+**Status:** Planned
+**Roles:** Borrower, Loan Officer
+**Jobs:** J8
+
+> As a borrower using the app at night, I want a dark theme, so the screen is comfortable to
+> read.
+
+**Acceptance criteria**
+
+- **AC-15.1** Given the page, then the top bar has a theme menu button (labelled "Theme:
+  {current choice}") with three options: **Light**, **Dark** and **System**. System is the
+  default and follows the operating system's setting, including when it changes while the
+  page is open.
+- **AC-15.2** Given a theme is chosen, when the page is reloaded, then the same theme is used
+  from the first paint, with no flash of the other theme.
+- **AC-15.3** Given either theme, then text and essential graphics meet WCAG 2.2 AA contrast
+  (AC-7.6).
 
 ---
 

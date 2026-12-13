@@ -3,9 +3,13 @@
 The Loan Payment & Prepayment Calculator estimates the monthly payment on a fixed-rate loan in
 US dollars. It also shows a month-by-month schedule and what one lump-sum prepayment would save.
 
-The app has no login and stores no data, so the roles below don't differ in permissions. Both
-roles see the same screen. They differ in the job they come to do and in what they need to
-trust the result, and those needs drive the product decisions listed under each role.
+The app has no login and stores no data on a server, so the roles below don't differ in
+permissions. A switch in the top bar ("I am a: Borrower / Loan officer") lets the user say
+which role they are in. It changes emphasis and defaults, never a calculated figure: the
+wording of the intro and info tips, which figures the summary bar shows first, and how much of
+the schedule is open. The choice, and the light/dark theme choice, are remembered in the
+browser. The roles differ in the job they come to do and in what they need to trust the
+result, and those needs drive the product decisions listed under each role.
 
 ## Borrower
 
@@ -28,9 +32,16 @@ whether to put a lump sum toward a loan they already have.
 
 **Product decisions this role drives:**
 
-- Live recalculation, with no Calculate button.
-- A summary that shows the loan with and without the prepayment, side by side, with the
-  interest saved and months saved.
+- Live recalculation of the summary, with no Calculate button. The long schedule is built
+  only when asked for (**Show schedule**), so it never jumps while the user types; when the
+  inputs change it is marked out of date until **Update schedule** is pressed.
+- A summary bar fixed to the bottom of the screen. For a Borrower it shows the monthly
+  payment, total interest, payoff date and, with a prepayment, **You save** (interest saved
+  and months sooner). Its **Details** table shows the loan with and without the prepayment,
+  side by side, with the interest saved and months saved.
+- The schedule grouped by loan year, collapsed by default, with only the prepayment's year
+  open, so a 30-year schedule starts as 30 short rows.
+- Plain-language intro, tips and footnote: "an estimate, not a quote".
 - Empty fields on first load, with example values only as placeholders. A prefilled default
   could be mistaken for a recommendation.
 
@@ -59,6 +70,9 @@ the numbers.
 
 - All money is calculated in whole cents with a single, documented rounding rule.
 - A totals row at the bottom of the schedule.
+- For a Loan Officer, the summary bar also shows the final payment and total paid, and every
+  year of the schedule is open by default. The tips and footnote state the rounding rule and
+  the final-payment adjustment.
 - APR is accepted with up to 3 decimal places.
 
 ## Who this app is not for
