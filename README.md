@@ -160,15 +160,19 @@ WCAG AA contrast, and every field has a visible label and a focus ring. See AC-7
 
 **AI tool:** Claude Code (desktop app), model **Claude Opus 5.5**.
 
-The work ran in four Claude Code sessions. Their workflow is described in [CLAUDE.md](CLAUDE.md).
-The raw transcript of each one is in [transcripts/](transcripts/), numbered 01 to 04:
+The work ran in five Claude Code sessions. Their workflow is described in [CLAUDE.md](CLAUDE.md).
 
-| #   | Session        | What it did                                                                                                                                                                         |
-| --- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 01  | Scoping, setup | Took the brief, scaffolded Vite + React + TypeScript with ESLint and Prettier, wrote the first product docs and `CLAUDE.md`, and started the other three sessions.                  |
-| 02  | Design sandbox | Built the calculation library and the UI over several design iterations on its own branch, and kept `docs/` in step with what was built. Only approved designs went to Testing.     |
-| 03  | Testing gate   | Set up Vitest and Playwright, wrote the acceptance-criteria tests, and ran format, lint, typecheck and the tests on every handoff. It was the only session that merged into `main`. |
-| 04  | Quality        | Wrote this README, reviewed each new `main` for clarity, dead code, comments on the calculation logic and consistency between the code, `docs/` and the README.                     |
+| Transcript folder                          | What the session did                                                                                                                                            |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `transcripts/session-01-scoping-and-setup` | Read the requirements, asked the scope questions, set up the repository with ESLint and Prettier, and started the other sessions.                               |
+| `transcripts/session-02-domain-and-scope`  | Researched the loan domain and wrote the product docs: roles, jobs to be done and user stories.                                                                 |
+| `transcripts/session-03-design-sandbox`    | Built the calculation library and the UI over several design iterations on its own branch, and kept `docs/` in step. Only approved designs went to Testing.     |
+| `transcripts/session-04-testing-gate`      | Set up Vitest and Playwright, wrote the acceptance-criteria tests, and ran format, lint, typecheck and the tests on every handoff. It alone merged into `main`. |
+| `transcripts/session-05-quality`           | Wrote this README and reviewed each new `main` for clarity, dead code, comments on the calculation logic, and consistency between code, `docs/` and README.     |
+
+Each folder holds the unmodified export from Claude Code's session Export, unzipped: the main
+transcript (`transcript.jsonl`), the subagent transcripts (`*.jsonl`) and the session
+metadata. Nothing was changed except that secrets would have been removed, and a scan found none.
 
 ### Code changed by hand
 
