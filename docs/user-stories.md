@@ -45,29 +45,29 @@ These rules apply to every story. They are written once here so the criteria can
 
 The criteria below quote these messages exactly.
 
-| ID  | Message                                                                |
-| --- | ---------------------------------------------------------------------- |
-| M0  | Enter a valid loan amount, interest rate and term to see your results. |
-| M1  | Enter a loan amount.                                                   |
-| M2  | Enter the loan amount as a number, like 250000.                        |
-| M3  | Loan amount can't have more than 2 decimal places.                     |
-| M4  | Loan amount must be between $1,000 and $100,000,000.                   |
-| M5  | Enter an interest rate.                                                |
-| M6  | Enter the interest rate as a number, like 6.5.                         |
-| M7  | Interest rate can't have more than 3 decimal places.                   |
-| M8  | Interest rate must be between 0% and 36%.                              |
-| M9  | Enter a loan term.                                                     |
-| M10 | Loan term must be a whole number.                                      |
-| M11 | Loan term must be between 1 and 30 years.                              |
-| M12 | Loan term must be between 1 and 360 months.                            |
-| M13 | Enter the month for this prepayment.                                   |
-| M14 | Enter the prepayment amount.                                           |
-| M15 | Enter the prepayment amount as a number, like 5000.                    |
-| M16 | Prepayment can't have more than 2 decimal places.                      |
-| M17 | Prepayment must be more than $0.00.                                    |
-| M18 | Prepayment month must be a whole number from 1 to {n − 1}.             |
-| M19 | The most you can prepay in month {k} is {maximum}.                     |
-| M20 | Prepayment isn't available for a 1-month loan.                         |
+| ID  | Message                                                    |
+| --- | ---------------------------------------------------------- |
+| M0  | Your monthly payment and totals will appear here.          |
+| M1  | Enter a loan amount.                                       |
+| M2  | Enter the loan amount as a number, like 250000.            |
+| M3  | Loan amount can't have more than 2 decimal places.         |
+| M4  | Loan amount must be between $1,000 and $100,000,000.       |
+| M5  | Enter an interest rate.                                    |
+| M6  | Enter the interest rate as a number, like 6.5.             |
+| M7  | Interest rate can't have more than 3 decimal places.       |
+| M8  | Interest rate must be between 0% and 36%.                  |
+| M9  | Enter a loan term.                                         |
+| M10 | Loan term must be a whole number.                          |
+| M11 | Loan term must be between 1 and 30 years.                  |
+| M12 | Loan term must be between 1 and 360 months.                |
+| M13 | Enter the month for this prepayment.                       |
+| M14 | Enter the prepayment amount.                               |
+| M15 | Enter the prepayment amount as a number, like 5000.        |
+| M16 | Prepayment can't have more than 2 decimal places.          |
+| M17 | Prepayment must be more than $0.00.                        |
+| M18 | Prepayment month must be a whole number from 1 to {n − 1}. |
+| M19 | The most you can prepay in month {k} is {maximum}.         |
+| M20 | Prepayment isn't available for a 1-month loan.             |
 
 ## Worked examples
 

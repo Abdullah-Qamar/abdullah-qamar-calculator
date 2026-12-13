@@ -81,11 +81,11 @@ export function ScheduleSection({
 
   if (!snapshot) {
     return section(
-      <Card className="px-4 py-3 text-body text-muted-foreground">
+      <p className="text-body text-muted-foreground">
         {canBuild
           ? 'The summary updates as you type. Show the schedule when you want the month-by-month detail.'
           : 'Enter a valid loan amount, interest rate and term, then show the schedule.'}
-      </Card>,
+      </p>,
     );
   }
 

@@ -5,7 +5,7 @@ import { buildSchedule, maxPrepayment, type Loan, type Schedule } from './amorti
 import { formatCents } from './money.ts';
 
 export const MESSAGES = {
-  M0: 'Enter a valid loan amount, interest rate and term to see your results.',
+  M0: 'Your monthly payment and totals will appear here.',
   M1: 'Enter a loan amount.',
   M2: 'Enter the loan amount as a number, like 250000.',
   M3: "Loan amount can't have more than 2 decimal places.",

@@ -1,6 +1,7 @@
 import { Calculator, CalendarSync, Info } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { HeaderIllustration } from '@/components/HeaderIllustration';
+import { cn } from '@/lib/utils';
 import { RoleSwitch } from '@/components/RoleSwitch';
 import { ScheduleSection, type ScheduleSnapshot } from '@/components/ScheduleSection';
 import { SummaryBar } from '@/components/SummaryBar';
@@ -169,7 +170,7 @@ export default function App() {
                   {copy.lede}
                 </p>
               </div>
-              <HeaderIllustration className="relative -my-3 mr-4 hidden size-44 shrink-0 sm:block" />
+              <HeaderIllustration className="relative mr-8 hidden size-24 shrink-0 sm:block" />
             </div>
 
             <form noValidate onSubmit={(e) => e.preventDefault()} className="grid gap-12">
@@ -215,13 +216,25 @@ export default function App() {
                           title={`Switch to ${otherUnit}`}
                           className="mr-1 inline-flex h-6 shrink-0 items-center gap-1.5 rounded-sm bg-muted px-2 text-label font-medium text-muted-foreground transition-colors outline-none hover:bg-active hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/35 active:scale-[0.97] motion-reduce:active:scale-100"
                         >
-                          <CalendarSync className="size-3.5" aria-hidden="true" />
-                          <span
-                            key={unitLabel}
-                            className="motion-safe:animate-in motion-safe:fade-in"
-                          >
-                            {unitLabel}
+                          {/* Both labels share one grid cell, so the button is always as wide
+                              as "Months" and does not jump when the unit changes. */}
+                          <span className="grid text-left">
+                            {(['Years', 'Months'] as const).map((label) => (
+                              <span
+                                key={label}
+                                aria-hidden={label !== unitLabel}
+                                className={cn(
+                                  '[grid-area:1/1]',
+                                  label === unitLabel
+                                    ? 'motion-safe:animate-in motion-safe:fade-in'
+                                    : 'invisible',
+                                )}
+                              >
+                                {label}
+                              </span>
+                            ))}
                           </span>
+                          <CalendarSync className="size-3.5" aria-hidden="true" />
                         </button>
                       }
                     />
@@ -302,8 +315,9 @@ export default function App() {
             </form>
           </div>
 
-          {/* The schedule gets a wider column than the form so all seven columns fit. */}
-          <div className="mx-auto w-full max-w-[1120px]">
+          {/* The schedule gets a wider column than the form so all seven columns fit. The
+              disclaimer sits right under it, as a footnote to the figures. */}
+          <div className="mx-auto grid w-full max-w-[1120px] gap-4">
             <ScheduleSection
               snapshot={snapshot}
               stale={stale}
@@ -311,12 +325,11 @@ export default function App() {
               onBuild={buildSchedule}
               expandAllByDefault={role === 'officer'}
             />
+            <p className="flex gap-2 text-label text-subtle-foreground">
+              <Info className="mt-px size-3.5 shrink-0" aria-hidden="true" />
+              {copy.disclaimer}
+            </p>
           </div>
-
-          <p className="mx-auto flex w-full max-w-[768px] gap-2 rounded-lg border border-border bg-muted px-3 py-2.5 text-body text-muted-foreground">
-            <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            {copy.disclaimer}
-          </p>
         </main>
 
         <SummaryBar
