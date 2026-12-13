@@ -7,12 +7,10 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary-soft text-primary-soft-foreground',
         success: 'bg-success-soft text-success',
-        outline: 'border border-input bg-muted text-muted-foreground',
       },
     },
-    defaultVariants: { variant: 'default' },
+    defaultVariants: { variant: 'success' },
   },
 );
 
