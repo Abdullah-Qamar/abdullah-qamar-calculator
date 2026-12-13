@@ -49,6 +49,19 @@
   --avatar-orange: #f4a400;
   --avatar-pink: #e0387c;
 
+  /* Header illustration material: soft white "pillow" tile, embossed glowing glyphs. */
+  --illu-tile-top: #ffffff;
+  --illu-tile-bottom: #e7e7e9;
+  --illu-rim: #d9d9dc;
+  --illu-rim-light: #ffffff;
+  --illu-shadow: rgb(0 0 0 / 0.2);
+  --illu-key-top: #fdfdfd;
+  --illu-key-bottom: #ececee;
+  --illu-seam: #dcdcdf;
+  --illu-groove: #b4b4ba;
+  --illu-glyph: #ffffff;
+  --illu-glow: rgb(255 255 255 / 0.95);
+
   /* Inverted surface for the floating summary bar and tooltips: near-black on light pages. */
   --summary: #0a0a0a;
   --summary-foreground: #fafafa;
@@ -64,48 +77,60 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f1112; /* sampled */
-    --surface-subtle: #0c0c0c; /* sidebar, sampled */
-    --surface-muted: #161819; /* read-only inputs, sampled */
-    --surface-active: #171717; /* selected nav item, sampled */
-    --card: #0f1112; /* cards share the page colour, outlined by a border */
+/* Dark tokens. The theme menu sets data-theme on <html>; "System" resolves to the OS setting. */
+:root[data-theme='dark'] {
+  --background: #0f1112; /* sampled */
+  --surface-subtle: #0c0c0c; /* sidebar, sampled */
+  --surface-muted: #161819; /* read-only inputs, sampled */
+  --surface-active: #171717; /* selected nav item, sampled */
+  --card: #0f1112; /* cards share the page colour, outlined by a border */
 
-    --foreground: #f3f5f7; /* sampled #f3f5f7 / #f8fafb */
-    --muted-foreground: #a2a2a2; /* sampled */
-    --subtle-foreground: #8a8c8e; /* labels; sampled #7d7f81 is 4.7:1, raised a little */
-    --placeholder: #6f7274;
+  --foreground: #f3f5f7; /* sampled #f3f5f7 / #f8fafb */
+  --muted-foreground: #a2a2a2; /* sampled */
+  --subtle-foreground: #8a8c8e; /* labels; sampled #7d7f81 is 4.7:1, raised a little */
+  --placeholder: #6f7274;
 
-    --border: #1e2021; /* sampled #17191a–#212325 */
-    --input: #232527; /* sampled #212325 */
+  --border: #1e2021; /* sampled #17191a–#212325 */
+  --input: #232527; /* sampled #212325 */
 
-    --primary: #256cec; /* sampled button centre */
-    --primary-hover: #3a7cf0;
-    --primary-foreground: #ffffff;
-    --primary-soft: #1f2e59; /* sampled */
-    --primary-soft-foreground: #bfd2f9; /* sampled */
-    --ring: #4a86f0;
+  --primary: #256cec; /* sampled button centre */
+  --primary-hover: #3a7cf0;
+  --primary-foreground: #ffffff;
+  --primary-soft: #1f2e59; /* sampled */
+  --primary-soft-foreground: #bfd2f9; /* sampled */
+  --ring: #4a86f0;
 
-    --success: #7bbe9e; /* sampled "Current session" */
-    --success-soft: #15261e;
-    --warning: #e6c27a;
-    --warning-soft: #2a2312;
-    --destructive: #e5737a; /* sampled icon #ba7278, brightened for text contrast */
-    --destructive-soft: #241516;
+  --success: #7bbe9e; /* sampled "Current session" */
+  --success-soft: #15261e;
+  --warning: #e6c27a;
+  --warning-soft: #2a2312;
+  --destructive: #e5737a; /* sampled icon #ba7278, brightened for text contrast */
+  --destructive-soft: #241516;
 
-    /* Lighter grey than the page so the floating bar stands forward in dark mode. */
-    --summary: #2a2c2e;
-    --summary-foreground: #f5f6f7;
-    --summary-muted: #b4b6b8;
-    --summary-border: rgb(255 255 255 / 0.09);
-    --summary-hover: rgb(255 255 255 / 0.08);
-    --summary-success: #8fdcb6;
-    --summary-success-soft: rgb(143 220 182 / 0.14);
+  /* Illustration in dark: graphite tile, glyphs lit from within. */
+  --illu-tile-top: #303235;
+  --illu-tile-bottom: #1b1d1f;
+  --illu-rim: #3a3c3f;
+  --illu-rim-light: rgb(255 255 255 / 0.1);
+  --illu-shadow: rgb(0 0 0 / 0.7);
+  --illu-key-top: #2d2f32;
+  --illu-key-bottom: #212325;
+  --illu-seam: #121314;
+  --illu-groove: #0c0d0e;
+  --illu-glyph: #eef1f5;
+  --illu-glow: rgb(190 210 255 / 0.55);
 
-    --shadow-float: 0 8px 28px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.02);
-    color-scheme: dark;
-  }
+  /* Lighter grey than the page so the floating bar stands forward in dark mode. */
+  --summary: #2a2c2e;
+  --summary-foreground: #f5f6f7;
+  --summary-muted: #b4b6b8;
+  --summary-border: rgb(255 255 255 / 0.09);
+  --summary-hover: rgb(255 255 255 / 0.08);
+  --summary-success: #8fdcb6;
+  --summary-success-soft: rgb(143 220 182 / 0.14);
+
+  --shadow-float: 0 8px 28px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.02);
+  color-scheme: dark;
 }
 
 @theme inline {

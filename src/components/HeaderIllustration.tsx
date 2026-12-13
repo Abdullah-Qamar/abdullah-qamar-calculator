@@ -1,310 +1,167 @@
+import { useId } from 'react';
+
 /**
- * Header illustration: a loan's balance falling year by year. The green bar is the year of a
- * lump-sum prepayment (the arrow marks the drop), the dashed line is the balance without it, and
- * the dashed outlines at the end are the years the prepayment saves. Bar heights come from a real
- * $300,000, 6.5%, 30-year loan with $20,000 prepaid after year 4. Decorative only.
+ * Header illustration: a soft "pillow" calculator tile with the four arithmetic operators
+ * (+ − × ÷) on embossed keys, after the user's two reference images. The glyphs are pressed into
+ * the keys and glow faintly. Colours come from the --illu-* tokens, so it works in both themes.
+ * Decorative only.
  */
 export function HeaderIllustration({ className }: { className?: string }) {
+  const uid = useId().replace(/:/g, '');
+  const id = (name: string) => `${uid}-${name}`;
+  const url = (name: string) => `url(#${id(name)})`;
+  const stop = (v: string) => ({ stopColor: `var(${v})` });
+
+  // Key centres in the 2 × 2 grid.
+  const keys = [
+    { x: 34, y: 30, cx: 56, cy: 52 },
+    { x: 82, y: 30, cx: 104, cy: 52 },
+    { x: 34, y: 78, cx: 56, cy: 100 },
+    { x: 82, y: 78, cx: 104, cy: 100 },
+  ];
+
+  // Operator strokes, drawn twice: a darker groove (the pressed-in edge) and the lit glyph.
+  const glyphs = (
+    <>
+      <path d="M49 52h14M56 45v14" />
+      <path d="M97 52h14" />
+      <path d="M51 95l10 10M61 95l-10 10" />
+      <path d="M97 100h14" />
+    </>
+  );
+  const dots = (r: number) => (
+    <>
+      <circle cx="104" cy="91.2" r={r} />
+      <circle cx="104" cy="108.8" r={r} />
+    </>
+  );
+
   return (
     <svg
-      viewBox="0 0 248 112"
+      viewBox="0 0 160 160"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
       focusable="false"
       className={className}
     >
+      <defs>
+        <linearGradient id={id('tile')} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style={stop('--illu-tile-top')} />
+          <stop offset="1" style={stop('--illu-tile-bottom')} />
+        </linearGradient>
+        <linearGradient id={id('key')} x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0" style={stop('--illu-key-top')} />
+          <stop offset="1" style={stop('--illu-key-bottom')} />
+        </linearGradient>
+        <radialGradient id={id('sheen')} cx="0.35" cy="0.2" r="0.8">
+          <stop offset="0" stopColor="white" stopOpacity="0.55" />
+          <stop offset="1" stopColor="white" stopOpacity="0" />
+        </radialGradient>
+        <filter id={id('ground')} x="-30%" y="-30%" width="160%" height="170%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+        <filter id={id('key-shadow')} x="-20%" y="-20%" width="140%" height="150%">
+          <feDropShadow
+            dx="0"
+            dy="1.2"
+            stdDeviation="1.2"
+            style={{ floodColor: 'var(--illu-shadow)' }}
+            floodOpacity="0.35"
+          />
+        </filter>
+        <filter id={id('glow')} x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="2.2" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <clipPath id={id('grid')}>
+          <rect x="34" y="30" width="92" height="92" rx="20" />
+        </clipPath>
+      </defs>
+
+      {/* Soft ground shadow, offset down like a lit object on a table. */}
       <rect
-        x="0.5"
-        y="0.5"
-        width="247"
-        height="111"
-        rx="10"
-        className="fill-surface-subtle stroke-border"
+        x="30"
+        y="44"
+        width="100"
+        height="100"
+        rx="34"
+        filter={url('ground')}
+        style={{ fill: 'var(--illu-shadow)' }}
+        opacity="0.55"
       />
-      <path d="M14 96.5H234" className="stroke-border" />
+
+      {/* The pillow tile: outer body, a fine inset rim, then a top-left sheen. */}
       <rect
         x="20"
-        y="32"
-        width="4.5"
-        height="64"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.9}
+        y="16"
+        width="120"
+        height="120"
+        rx="36"
+        fill={url('tile')}
+        style={{ stroke: 'var(--illu-rim)' }}
       />
       <rect
-        x="27"
-        y="32.7"
-        width="4.5"
-        height="63.3"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.8}
+        x="24.5"
+        y="20.5"
+        width="111"
+        height="111"
+        rx="32"
+        style={{ stroke: 'var(--illu-rim-light)' }}
+        strokeWidth="1.2"
       />
-      <rect
-        x="34"
-        y="33.5"
-        width="4.5"
-        height="62.5"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.8}
-      />
-      <rect
-        x="41"
-        y="34.3"
-        width="4.5"
-        height="61.7"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.8}
-      />
-      <rect x="48" y="39.4" width="4.5" height="56.6" rx="1.5" className="fill-success" />
-      <rect
-        x="55"
-        y="40.6"
-        width="4.5"
-        height="55.4"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.8}
-      />
-      <rect
-        x="62"
-        y="41.9"
-        width="4.5"
-        height="54.1"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.7}
-      />
-      <rect
-        x="69"
-        y="43.3"
-        width="4.5"
-        height="52.7"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.7}
-      />
-      <rect
-        x="76"
-        y="44.8"
-        width="4.5"
-        height="51.2"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.7}
-      />
-      <rect
-        x="83"
-        y="46.4"
-        width="4.5"
-        height="49.6"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.7}
-      />
-      <rect
-        x="90"
-        y="48"
-        width="4.5"
-        height="48"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.7}
-      />
-      <rect
-        x="97"
-        y="49.8"
-        width="4.5"
-        height="46.2"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.6}
-      />
-      <rect
-        x="104"
-        y="51.7"
-        width="4.5"
-        height="44.3"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.6}
-      />
-      <rect
-        x="111"
-        y="53.8"
-        width="4.5"
-        height="42.2"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.6}
-      />
-      <rect
-        x="118"
-        y="55.9"
-        width="4.5"
-        height="40.1"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.6}
-      />
-      <rect
-        x="125"
-        y="58.3"
-        width="4.5"
-        height="37.7"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.6}
-      />
-      <rect
-        x="132"
-        y="60.7"
-        width="4.5"
-        height="35.3"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.5}
-      />
-      <rect
-        x="139"
-        y="63.4"
-        width="4.5"
-        height="32.6"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.5}
-      />
-      <rect
-        x="146"
-        y="66.2"
-        width="4.5"
-        height="29.8"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.5}
-      />
-      <rect
-        x="153"
-        y="69.2"
-        width="4.5"
-        height="26.8"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.5}
-      />
-      <rect
-        x="160"
-        y="72.4"
-        width="4.5"
-        height="23.6"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.5}
-      />
-      <rect
-        x="167"
-        y="75.8"
-        width="4.5"
-        height="20.2"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.4}
-      />
-      <rect
-        x="174"
-        y="79.5"
-        width="4.5"
-        height="16.5"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.4}
-      />
-      <rect
-        x="181"
-        y="83.4"
-        width="4.5"
-        height="12.6"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.4}
-      />
-      <rect
-        x="188"
-        y="87.5"
-        width="4.5"
-        height="8.5"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.4}
-      />
-      <rect
-        x="195"
-        y="92"
-        width="4.5"
-        height="4"
-        rx="1.5"
-        className="fill-primary"
-        fillOpacity={0.4}
-      />
-      <rect
-        x="202"
-        y="78.9"
-        width="4.5"
-        height="17.1"
-        rx="1.5"
-        className="fill-none stroke-success"
-        strokeDasharray="2 2"
-        strokeWidth={1}
-      />
-      <rect
-        x="209"
-        y="82.8"
-        width="4.5"
-        height="13.2"
-        rx="1.5"
-        className="fill-none stroke-success"
-        strokeDasharray="2 2"
-        strokeWidth={1}
-      />
-      <rect
-        x="216"
-        y="86.9"
-        width="4.5"
-        height="9.1"
-        rx="1.5"
-        className="fill-none stroke-success"
-        strokeDasharray="2 2"
-        strokeWidth={1}
-      />
-      <rect
-        x="223"
-        y="91.3"
-        width="4.5"
-        height="4.7"
-        rx="1.5"
-        className="fill-none stroke-success"
-        strokeDasharray="2 2"
-        strokeWidth={1}
-      />
-      <polyline
-        points="22.3,29 29.3,29.7 36.3,30.5 43.3,31.3 50.3,32.2 57.3,33.1 64.3,34.1 71.3,35.1 78.3,36.3 85.3,37.5 92.3,38.7 99.3,40.1 106.3,41.6 113.3,43.1 120.3,44.8 127.3,46.6 134.3,48.5 141.3,50.5 148.3,52.6 155.3,54.9 162.3,57.4 169.3,60 176.3,62.8 183.3,65.8 190.3,68.9 197.3,72.3 204.3,75.9 211.3,79.8 218.3,83.9 225.3,88.3"
-        className="stroke-subtle-foreground"
-        strokeWidth={1}
-        strokeDasharray="2 3"
-        strokeLinecap="round"
-        opacity={0.7}
-      />
-      <circle cx="50.3" cy="22.4" r="7.5" className="fill-success" />
-      <path
-        d="M50.3 18.4v7m-2.6-2.6L50.3 25.4l2.6-2.6"
-        className="stroke-background"
-        strokeWidth={1.6}
+      <rect x="20" y="16" width="120" height="120" rx="36" fill={url('sheen')} />
+
+      {/* Four keys, clipped to the grid so the outer corners follow the tile's curve. */}
+      <g clipPath={url('grid')}>
+        <rect x="34" y="30" width="92" height="92" style={{ fill: 'var(--illu-seam)' }} />
+        {keys.map((k) => (
+          <g key={`${k.x}-${k.y}`} filter={url('key-shadow')}>
+            <rect x={k.x} y={k.y} width="44" height="44" rx="7" fill={url('key')} />
+            <rect
+              x={k.x + 0.6}
+              y={k.y + 0.6}
+              width="42.8"
+              height="42.8"
+              rx="6.5"
+              style={{ stroke: 'var(--illu-rim-light)' }}
+              strokeOpacity="0.8"
+              strokeWidth="0.8"
+            />
+          </g>
+        ))}
+      </g>
+
+      {/* Pressed-in groove: a darker stroke, nudged down, shows the edge of the engraving. */}
+      <g
+        style={{ stroke: 'var(--illu-groove)', fill: 'var(--illu-groove)' }}
+        strokeWidth="6.4"
         strokeLinecap="round"
         strokeLinejoin="round"
-      />
+        transform="translate(0 0.9)"
+      >
+        {glyphs}
+        {dots(2.9)}
+      </g>
+
+      {/* The lit glyph inside the groove, with a soft glow. */}
+      <g
+        filter={url('glow')}
+        style={{
+          stroke: 'var(--illu-glyph)',
+          fill: 'var(--illu-glyph)',
+          color: 'var(--illu-glow)',
+        }}
+        strokeWidth="4.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {glyphs}
+        {dots(1.9)}
+      </g>
     </svg>
   );
 }

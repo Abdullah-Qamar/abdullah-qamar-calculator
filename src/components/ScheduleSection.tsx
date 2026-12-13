@@ -29,19 +29,35 @@ interface Props {
   /** True when the current inputs are valid, so the schedule can be (re)built. */
   canBuild: boolean;
   onBuild: () => void;
+  /** Loan officers walk customers through every line, so they start with all years open. */
+  expandAllByDefault?: boolean;
 }
 
 const DASH = '—';
 const CELL = 'px-3 py-2 text-right first:pl-4 last:pr-4';
 
-export function ScheduleSection({ snapshot, stale, canBuild, onBuild }: Props) {
-  // Which loan years are open. Reset to "only the prepayment year" each time the schedule is built.
+export function ScheduleSection({
+  snapshot,
+  stale,
+  canBuild,
+  onBuild,
+  expandAllByDefault = false,
+}: Props) {
+  // Which loan years are open. Reset to the role's default each time the schedule is built or the
+  // role changes: every year for a loan officer, only the prepayment year for a borrower.
   const [open, setOpen] = useState<Set<number>>(new Set());
-  const [openFor, setOpenFor] = useState<ScheduleSnapshot | undefined>(undefined);
-  if (snapshot !== openFor) {
-    setOpenFor(snapshot);
+  const [openFor, setOpenFor] = useState<[ScheduleSnapshot | undefined, boolean]>([
+    undefined,
+    false,
+  ]);
+  if (snapshot !== openFor[0] || expandAllByDefault !== openFor[1]) {
+    setOpenFor([snapshot, expandAllByDefault]);
+    const rows = snapshot
+      ? (snapshot.result.withPrepayment?.schedule ?? snapshot.result.baseline).rows
+      : [];
     const prepay = snapshot?.result.withPrepayment;
-    setOpen(new Set(prepay ? [loanYearOf(prepay.month)] : []));
+    if (expandAllByDefault) setOpen(new Set(rows.map((r) => loanYearOf(r.month))));
+    else setOpen(new Set(prepay ? [loanYearOf(prepay.month)] : []));
   }
 
   const action =

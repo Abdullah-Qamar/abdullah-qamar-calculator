@@ -1,9 +1,11 @@
 import { Calculator, CalendarSync, Info } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { HeaderIllustration } from '@/components/HeaderIllustration';
+import { RoleSwitch } from '@/components/RoleSwitch';
 import { ScheduleSection, type ScheduleSnapshot } from '@/components/ScheduleSection';
 import { SummaryBar } from '@/components/SummaryBar';
 import { TextField } from '@/components/TextField';
+import { ThemeMenu } from '@/components/ThemeMenu';
 import { Section } from '@/components/Section';
 import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
@@ -21,6 +23,40 @@ import {
   type Result,
 } from '@/lib/calculator';
 import { formatCents } from '@/lib/money';
+import { parseRole, ROLE_STORAGE_KEY, type Role } from '@/lib/role';
+
+/** Copy that changes with the role: the same calculator, worded for each person's job. */
+const COPY: Record<
+  Role,
+  { lede: string; loanInfo: string; prepayInfo: string; disclaimer: string }
+> = {
+  borrower: {
+    lede: 'See what a loan really costs, each month and in total, and how much one extra payment could save you.',
+    loanInfo:
+      "The amount you borrow, the yearly interest rate (APR) and how long you'll pay. Interest is charged monthly at APR ÷ 12.",
+    prepayInfo:
+      'Got a bonus or a tax refund? Add it on top of one regular payment. Your monthly payment stays the same and the loan ends sooner.',
+    disclaimer:
+      'An estimate, not a quote. It leaves out taxes, insurance, PMI, fees and points, and charges interest monthly at APR ÷ 12.',
+  },
+  officer: {
+    lede: 'Quote the monthly payment, totals and payoff date to the cent, and answer what-if questions about a lump-sum prepayment.',
+    loanInfo:
+      'Fixed-rate, monthly compounding at APR ÷ 12. APR accepts up to 3 decimals, so rates quoted in eighths (6.125%) work.',
+    prepayInfo:
+      "Applied after the chosen month's regular payment. The payment stays the same and the term shortens. The most you can prepay is that month's remaining balance.",
+    disclaimer:
+      'Every amount is rounded half-up to the cent each month; the final payment absorbs the remaining cents so the balance ends at exactly $0.00. Excludes taxes, insurance, PMI, fees and points.',
+  },
+};
+
+function readRole(): Role {
+  try {
+    return parseRole(localStorage.getItem(ROLE_STORAGE_KEY));
+  } catch {
+    return 'borrower';
+  }
+}
 
 const YEARS = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
 
@@ -65,6 +101,16 @@ export default function App() {
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [snapshot, setSnapshot] = useState<(ScheduleSnapshot & { key: string }) | undefined>();
   const [liveText, setLiveText] = useState('');
+  const [role, setRoleState] = useState<Role>(readRole);
+  const copy = COPY[role];
+  const setRole = (next: Role) => {
+    setRoleState(next);
+    try {
+      localStorage.setItem(ROLE_STORAGE_KEY, next);
+    } catch {
+      // Not saved; the role still applies for this visit.
+    }
+  };
 
   const { errors, result, prepaymentDisabled } = useMemo(() => evaluate(values), [values]);
   const key = resultKey(result, values);
@@ -100,8 +146,11 @@ export default function App() {
       <div className="min-h-dvh pb-48">
         <header className="sticky top-0 z-30 flex h-12 items-center gap-2 border-b border-border bg-background/90 px-4 backdrop-blur-md">
           <Calculator className="size-4 text-subtle-foreground" aria-hidden="true" />
-          <span className="text-body font-medium">Loan calculator</span>
-          <span className="ml-auto text-label text-subtle-foreground">USD · fixed rate</span>
+          <span className="hidden text-body font-medium min-[400px]:inline">Loan calculator</span>
+          <div className="ml-auto flex items-center gap-1.5">
+            <RoleSwitch role={role} onChange={setRole} />
+            <ThemeMenu />
+          </div>
         </header>
 
         <main className="grid gap-12 px-4 pt-10 sm:pt-14">
@@ -112,21 +161,16 @@ export default function App() {
                   Loan Payment &amp; Prepayment Calculator
                 </h1>
                 <p className="mt-1 max-w-md text-body text-muted-foreground text-pretty">
-                  See the monthly payment and true cost of a fixed-rate loan, and what one extra
-                  lump-sum payment would save.
+                  {copy.lede}
                 </p>
               </div>
-              <HeaderIllustration className="hidden w-56 shrink-0 sm:block" />
+              <HeaderIllustration className="hidden size-36 shrink-0 sm:block" />
             </div>
 
             <form noValidate onSubmit={(e) => e.preventDefault()} className="grid gap-12">
               <fieldset>
                 <legend className="sr-only">Your loan</legend>
-                <Section
-                  id="loan-title"
-                  title="Your loan"
-                  info="The amount you borrow, the yearly interest rate (APR) and how long you'll pay. Interest is charged monthly at APR ÷ 12."
-                >
+                <Section id="loan-title" title="Your loan" info={copy.loanInfo}>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <TextField
                       id="amount"
@@ -215,7 +259,7 @@ export default function App() {
                   id="prepay-title"
                   title="One-time prepayment"
                   titleNote="(optional)"
-                  info="Paid on top of the regular payment in the month you choose. Your monthly payment stays the same and the loan ends sooner."
+                  info={copy.prepayInfo}
                 >
                   {prepaymentDisabled && (
                     <p className="flex items-center gap-2 rounded-lg border border-border bg-muted px-3 py-2.5 text-body">
@@ -260,17 +304,22 @@ export default function App() {
               stale={stale}
               canBuild={result !== undefined}
               onBuild={buildSchedule}
+              expandAllByDefault={role === 'officer'}
             />
           </div>
 
           <p className="mx-auto flex w-full max-w-[768px] gap-2 rounded-lg border border-border bg-muted px-3 py-2.5 text-body text-muted-foreground">
             <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            An estimate, not a quote. It leaves out taxes, insurance, PMI, fees and points, and
-            charges interest monthly at APR ÷ 12.
+            {copy.disclaimer}
           </p>
         </main>
 
-        <SummaryBar result={result} startMonth={values.startMonth} startYear={values.startYear} />
+        <SummaryBar
+          role={role}
+          result={result}
+          startMonth={values.startMonth}
+          startYear={values.startYear}
+        />
 
         <div className="sr-only" aria-live="polite">
           {liveText}
