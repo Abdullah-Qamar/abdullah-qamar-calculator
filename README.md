@@ -158,15 +158,21 @@ WCAG AA contrast, and every field has a visible label and a focus ring. See AC-7
 
 ## How this was built
 
-- **AI tool:** Claude Code (desktop app), model **Claude Opus 5.5**.
-- The work was split across three Claude Code sessions: Design (UI and product docs), Testing
-  (test setup and the gate that merges into `main`), and Quality (code cleanliness, comments,
-  README and docs consistency). The workflow is described in [CLAUDE.md](CLAUDE.md).
-- The raw transcript of every session is in [transcripts/](transcripts/).
+**AI tool:** Claude Code (desktop app), model **Claude Opus 5.5**.
+
+The work ran in four Claude Code sessions. Their workflow is described in [CLAUDE.md](CLAUDE.md).
+The raw transcript of each one is in [transcripts/](transcripts/), numbered 01 to 04:
+
+| #   | Session        | What it did                                                                                                                                                                         |
+| --- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01  | Scoping, setup | Took the brief, scaffolded Vite + React + TypeScript with ESLint and Prettier, wrote the first product docs and `CLAUDE.md`, and started the other three sessions.                  |
+| 02  | Design sandbox | Built the calculation library and the UI over several design iterations on its own branch, and kept `docs/` in step with what was built. Only approved designs went to Testing.     |
+| 03  | Testing gate   | Set up Vitest and Playwright, wrote the acceptance-criteria tests, and ran format, lint, typecheck and the tests on every handoff. It was the only session that merged into `main`. |
+| 04  | Quality        | Wrote this README, reviewed each new `main` for clarity, dead code, comments on the calculation logic and consistency between the code, `docs/` and the README.                     |
 
 ### Code changed by hand
 
-> **TODO (at delivery):** list every file the user edited by hand, or state "None".
+None. All code and docs were written by Claude Code. No files were edited by hand.
 
 ## Assumptions
 
