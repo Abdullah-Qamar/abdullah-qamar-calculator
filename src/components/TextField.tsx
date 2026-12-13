@@ -18,8 +18,10 @@ interface Props {
   suffix?: string;
   inputMode?: 'decimal' | 'numeric';
   disabled?: boolean;
-  /** Extra control beside the input, for example the term unit dropdown. */
-  addon?: ReactNode;
+  /** A control inside the input box, after the value, for example the term unit toggle. */
+  trailing?: ReactNode;
+  /** Extra text read with the label by screen readers only, for example " in years". */
+  srLabelSuffix?: string;
   className?: string;
 }
 
@@ -36,7 +38,8 @@ export function TextField({
   suffix,
   inputMode = 'decimal',
   disabled,
-  addon,
+  trailing,
+  srLabelSuffix,
   className,
 }: Props) {
   const hintId = hint && !error ? `${id}-hint` : undefined;
@@ -45,7 +48,10 @@ export function TextField({
 
   return (
     <div className={cn('group grid content-start gap-1.5', className)} data-disabled={disabled}>
-      <Label htmlFor={id}>{label}</Label>
+      <Label htmlFor={id}>
+        {label}
+        {srLabelSuffix && <span className="sr-only">{srLabelSuffix}</span>}
+      </Label>
       <div className="flex gap-2">
         <div
           className={cn(
@@ -79,8 +85,8 @@ export function TextField({
               {suffix}
             </span>
           )}
+          {trailing}
         </div>
-        {addon}
       </div>
       {error && (
         <p

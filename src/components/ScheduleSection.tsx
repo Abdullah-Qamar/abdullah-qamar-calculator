@@ -56,7 +56,7 @@ export function ScheduleSection({ snapshot, stale, canBuild, onBuild }: Props) {
     <Section
       id="schedule-title"
       title="Payment schedule"
-      description="Every payment split into principal and interest, grouped by loan year."
+      info="Every payment split into principal and interest, grouped by loan year. The schedule updates when you press the button, so it never changes while you type."
       action={action}
     >
       {body}
